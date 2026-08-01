@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Hiền</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #F4F8F6;          
+            --text-main: #1A2B3C;        
+            --text-muted: #3D524E;       
+            --primary-blue: #1D5373;     
+            --accent-green: #295B3F;     
+            --border-color: #C0D6CF;
+            --card-bg: #FFFFFF;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-main: 'Patrick Hand', cursive, sans-serif;
+            --box-shadow-color: rgba(163, 216, 244, 0.3);
+            --letter-bg: #FFFDF9;
+            --shone-yellow: #FFEE58;
+            --scrollbar-bg: #E2EFF0;
+            --scrollbar-thumb: #8EB8AD;
+            --table-header-bg: #EAF3EC;
+            --table-row-alt: #F1F7FB;
+            --table-border: #D1E2DD;
+        }
+
+        body.dark-mode {
+            --bg-color: #0F172A;          
+            --text-main: #E2E8F0;        
+            --text-muted: #94A3B8;       
+            --primary-blue: #38BDF8;     
+            --accent-green: #34D399;     
+            --border-color: #334155;
+            --card-bg: #1E293B;
+            --box-shadow-color: rgba(15, 23, 42, 0.6);
+            --letter-bg: #1E293B;
+            --shone-yellow: #FFB300;
+            --scrollbar-bg: #131C2E;
+            --scrollbar-thumb: #2563EB;
+            --table-header-bg: #1A2E26;
+            --table-row-alt: #162235;
+            --table-border: #334155;
+        }
+
+        /* THANH HIỀN */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--scrollbar-bg);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: 10px;
+            border: 2px solid var(--scrollbar-bg);
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23FFEE58'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>");
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: var(--primary-blue);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.8;
+            padding: 0 20px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23FFEE58' stroke='%231D5373' stroke-width='1.5'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>") 12 12, auto;
+        }
+
+        ::selection {
+            background: rgba(255, 238, 88, 0.4);
+            color: var(--text-main);
+        }
+
+        button, a, .custom-star, .big-star-main, .box {
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23FFD54F' stroke='%23295B3F' stroke-width='1.5'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>") 12 12, pointer !important;
+        }
+
+        .sparkle-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            border-radius: 50%;
+            animation: fadeSparkle 0.8s forwards ease-out;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        @keyframes fadeSparkle {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(120deg); }
+        }
+
+        @keyframes starTwinkleEffect {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255, 238, 88, 0.6)); opacity: 0.9; }
+            50% { transform: scale(1.18); filter: drop-shadow(0 0 6px rgba(255, 238, 88, 1)); opacity: 1; }
+        }
+
+        .envelope-star {
+            animation: starTwinkleEffect 1.8s infinite ease-in-out;
+            transform-origin: center;
+            transform-box: fill-box;
+        }
+
+        /* PHONG */
+        .day-autumn-leaves {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 10; 
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        body.dark-mode .day-autumn-leaves { opacity: 0; }
+
+        .maple-leaf-wrapper {
+            position: absolute;
+            left: var(--startX);
+            top: -12vh;
+            animation: fallAndSwing var(--duration) infinite ease-in-out var(--delay);
+            opacity: 0.95;
+        }
+
+        .maple-svg {
+            width: var(--size);
+            height: var(--size);
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.18));
+            animation: rotateLeaf var(--rotDuration) infinite ease-in-out var(--delay);
+        }
+
+        @keyframes fallAndSwing {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 0.95; }
+            90% { opacity: 0.95; }
+            100% { transform: translateY(112vh) translateX(var(--drift)); opacity: 0; }
+        }
+
+        @keyframes rotateLeaf {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(38deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* SAO */
+        .night-sky-stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1; 
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        body.dark-mode .night-sky-stars { opacity: 1; }
+
+        .sky-star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkleStar var(--duration) infinite ease-in-out var(--delay);
+        }
+
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.15; transform: scale(0.7); }
+            50% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 8px #fff, 0 0 12px #38BDF8; }
+        }
+
+        .shooting-star {
+            position: fixed;
+            top: var(--startY);
+            left: var(--startX);
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,1), rgba(56, 189, 248, 0.8), transparent);
+            border-radius: 50%;
+            filter: drop-shadow(0 0 8px #38BDF8);
+            transform: rotate(-35deg);
+            pointer-events: none;
+            z-index: 12;
+            animation: shootStar 1.8s ease-out forwards;
+        }
+
+        @keyframes shootStar {
+            0% { transform: translateX(0) translateY(0) rotate(-35deg) scaleX(0); opacity: 0; }
+            20% { opacity: 1; transform: translateX(-40px) translateY(30px) rotate(-35deg) scaleX(1); }
+            100% { transform: translateX(-450px) translateY(320px) rotate(-35deg) scaleX(1.2); opacity: 0; }
+        }
+
+        .top-controls {
+            position: fixed;
+            top: 20px; left: 20px;
+            z-index: 9999;
+            display: flex;
+            gap: 12px;
+        }
+
+        .control-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover { 
+            transform: scale(1.1); 
+            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+
+        .control-btn.playing {
+            animation: spinRecord 8s infinite linear;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
+        }
+
+        @keyframes spinRecord {
+            100% { transform: rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 0 80px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        section { margin: 60px 0; }
+
+        @keyframes starUltraGentle {
+            0% { transform: translate(0, 0) scale(1.02); }
+            25% { transform: translate(-0.8px, 0.5px) scale(1.02); }
+            50% { transform: translate(0.8px, -0.5px) scale(1.02); }
+            75% { transform: translate(-0.5px, -0.5px) scale(1.02); }
+            100% { transform: translate(0, 0) scale(1.02); }
+        }
+
+        @keyframes boxUltraGentle {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-0.8px, -0.5px); }
+            50% { transform: translate(0.8px, 0.5px); }
+            75% { transform: translate(-0.5px, 0.8px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .wavy-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .box {
+            height: 520px; 
+            position: relative;
+            filter: drop-shadow(0 6px 14px var(--box-shadow-color));
+            flex-shrink: 0;
+            transition: filter 0.3s ease;
+        }
+
+        .box:hover {
+            animation: boxUltraGentle 0.4s infinite linear;
+            filter: drop-shadow(0 8px 18px var(--box-shadow-color));
+        }
+
+        .box-1 { width: 16%; }
+        .box-2 { width: 32%; }
+        .box-3 { width: 52%; }
+
+        .wavy-svg {
+            width: 100%; height: 100%; display: block;
+            position: absolute; top: 0; left: 0; z-index: 1;
+        }
+
+        .wavy-path {
+            fill: var(--card-bg); 
+            stroke: #91cbed; 
+            stroke-width: 4;
+            stroke-linejoin: round; 
+            stroke-linecap: round;
+            transition: fill 0.4s ease;
+        }
+
+        .box-content {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 2; 
+            padding: 22px 18px; 
+            overflow: hidden;
+            color: var(--text-main); 
+            font-family: var(--font-main); 
+            font-size: 1rem; 
+            font-weight: 600; 
+            white-space: nowrap;
+            display: flex; flex-direction: column; justify-content: space-between;
+            user-select: none;
+        }
+
+        .book-wrapper {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 60px 50px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .essay-item { 
+            margin-bottom: 25px; 
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .essay-item.reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .essay-text {
+            font-family: var(--font-main);
+            font-size: 1.3rem;
+            line-height: 1.75;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        .essay-text::first-letter {
+            font-family: var(--font-serif);
+            font-size: 2.1rem;
+            font-weight: bold;
+            color: var(--accent-green);
+            display: inline-block;
+            margin-right: 4px;
+            line-height: 1;
+            vertical-align: baseline;
+        }
+
+        .essay-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto;
+            width: 55%;
+            gap: 16px;
+            font-size: 1.45rem;
+            color: var(--primary-blue);
+            opacity: 0.85;
+            letter-spacing: 2px;
+        }
+
+        .essay-divider::before,
+        .essay-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border-color), transparent);
+        }
+
+        .floating-letter-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 9990;
+            width: 72px;
+            height: 72px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            animation: floatGentle 3s infinite ease-in-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-letter-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+        }
+
+        .floating-letter-btn svg { width: 100%; height: 100%; display: block; }
+
+        .letter-popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .letter-popup-overlay.active { opacity: 1; pointer-events: auto; }
+
+        .letter-modal {
+            background: var(--letter-bg);
+            border: 2px dashed var(--border-color);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 480px;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transform: scale(0.8) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .letter-popup-overlay.active .letter-modal { transform: scale(1) translateY(0); }
+
+        .dict-modal {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 95%;
+            max-width: 1200px;
+            max-height: 85vh;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            transform: scale(0.85) translateY(20px);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .letter-popup-overlay.active .dict-modal { transform: scale(1) translateY(0); }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            line-height: 1;
+            z-index: 10;
+        }
+
+        .modal-icon-svg {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 10px auto;
+            display: block;
+        }
+
+        .modal-title {
+            font-size: 1.35rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .modal-text {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 1.25rem;
+            color: var(--accent-green);
+            font-style: italic;
+            border: 1px solid var(--border-color);
+            margin-bottom: 20px;
+            min-height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-draw-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
+            color: #ffffff;
+            border: none;
+            padding: 10px 24px;
+            font-family: var(--font-main);
+            font-size: 1.1rem;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(41, 91, 63, 0.2);
+            transition: transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .modal-draw-btn:hover { transform: translateY(-2px); }
+
+        .modal-draw-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .dict-header-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .dict-search-box {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .dict-search-input {
+            width: 300px;
+            padding: 10px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-size: 1.05rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .dict-search-input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .dict-table-container {
+            overflow-x: hidden;
+            overflow-y: auto;
+            flex-grow: 1;
+            border: 1px solid var(--table-border);
+            border-radius: 10px;
+        }
+
+        .dict-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-main);
+            font-size: 1.05rem;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .dict-table th {
+            background-color: var(--table-header-bg);
+            color: var(--accent-green);
+            padding: 12px 16px;
+            font-weight: bold;
+            border-bottom: 2px solid var(--table-border);
+            position: sticky;
+            top: 0;
+            z-index: 5;
+        }
+
+        .dict-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--table-border);
+            color: var(--text-main);
+        }
+
+        .dict-table tbody tr:nth-child(even) {
+            background-color: var(--table-row-alt);
+        }
+
+        .dict-table tbody tr:hover {
+            background-color: rgba(56, 189, 248, 0.08);
+        }
+
+        .star-cluster-wrapper {
+            position: fixed; 
+            top: 15px; 
+            right: 20px; 
+            width: 220px; 
+            height: 220px; 
+            z-index: 9999; 
+            pointer-events: none;
+        }
+        .star-cluster-wrapper * { pointer-events: auto; }
+
+        .custom-star {
+            position: absolute; 
+            z-index: 3;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            filter: drop-shadow(0 2px 4px rgba(220, 180, 40, 0.15));
+            transition: transform 0.2s ease;
+        }
+
+        .custom-star:hover { animation: starUltraGentle 0.4s infinite linear; }
+
+        .y-shade-1 { background: linear-gradient(135deg, var(--shone-yellow), #FFFFFF); }
+        .y-shade-2 { background: linear-gradient(135deg, #FFFFFF, var(--shone-yellow)); }
+        .y-shade-3 { background: linear-gradient(135deg, var(--shone-yellow), #FFFDE7); }
+        .y-shade-4 { background: linear-gradient(135deg, #FFFFFE, var(--shone-yellow)); }
+        .y-shade-5 { background: linear-gradient(135deg, #FFFDE7, #FFF9C4); }
+
+        .big-star-main {
+            position: absolute; 
+            width: 170px; 
+            height: 170px; 
+            top: 25px; 
+            left: 25px; 
+            z-index: 1;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .big-star-main:hover { animation: starUltraGentle 0.4s infinite linear; }
+
+        .big-star-bg {
+            position: absolute; 
+            width: 100%; 
+            height: 100%;
+            background: linear-gradient(135deg, var(--letter-bg), var(--shone-yellow));
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            filter: drop-shadow(0 4px 14px rgba(230, 180, 50, 0.2));
+        }
+
+        .star-clock-content { 
+            position: relative; 
+            z-index: 2; 
+            text-align: center; 
+            font-family: var(--font-main); 
+            margin-top: 4px; 
+            user-select: none;
+        }
+        .star-clock-time { 
+            font-size: 1.35rem; 
+            font-weight: 700; 
+            color: #1D5373; 
+            display: block; 
+            line-height: 1.1; 
+        }
+        .star-clock-label { 
+            font-size: 1.05rem; 
+            font-weight: 600;
+            color: #295B3F; 
+            margin-top: 2px; 
+        }
+
+        @media (max-width: 768px) {
+            .book-wrapper { padding: 35px 25px; }
+            .top-controls { top: 10px; left: 10px; }
+            .control-btn { width: 42px; height: 42px; font-size: 1.1rem; }
+            .floating-letter-btn { bottom: 20px; left: 20px; width: 60px; height: 60px; }
+            .dict-search-input { width: 100%; }
+            .dict-search-box { justify-content: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="day-autumn-leaves" id="autumn-leaves"></div>
+    <div class="night-sky-stars" id="night-stars"></div>
+
+    <div class="top-controls">
+        <button class="control-btn" id="theme-btn" title="Chuyển chế độ">🌙</button>
+        <button class="control-btn" id="dict-btn" title="Tra cứu">📖</button>
+        <button class="control-btn" id="music-btn" title="Bật/Tắt Nhạc">🍃</button>
+    </div>
+
+    <audio id="bg-music" loop crossorigin="anonymous" preload="auto" src="https://stream.zeno.fm/f3wvbbqmdg8uv"></audio>
+
+    <div class="star-cluster-wrapper">
+        <div class="custom-star y-shade-2" style="width:34px; height:34px; top:12px; left:18px;"></div>
+        <div class="custom-star y-shade-1" style="width:18px; height:18px; top:18px; right:48px;"></div>
+        <div class="custom-star y-shade-3" style="width:13px; height:13px; top:88px; right:20px;"></div>
+        <div class="custom-star y-shade-5" style="width:15px; height:15px; top:116px; right:26px;"></div>
+        <div class="custom-star y-shade-4" style="width:16px; height:16px; bottom:24px; left:102px;"></div>
+        <div class="custom-star y-shade-2" style="width:13px; height:13px; bottom:10px; left:84px;"></div>
+        <div class="custom-star y-shade-1" style="width:13px; height:13px; bottom:10px; left:122px;"></div>
+
+        <div class="big-star-main">
+            <div class="big-star-bg"></div>
+            <div class="star-clock-content">
+                <div class="star-clock-time" id="time-display">00:00:00</div>
+                <div class="star-clock-label">UTC+7</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section id="tan-van-ngan">
+            <div class="wavy-container">
+                <div class="box box-1">
+                    <div class="box-content">
+                        <p>Thanh Hiền.</p><p>Miền Trung.</p><p>Nhóc lớp 8.</p><p>Xanh lam lá.</p><p>Mỳ tôm dứa.</p><p>Đọc truyện.</p><p>Có thể INFP.</p><p>Yêu mùa thu.</p><p>Nhỏ mơ blouse.</p><p>Viết tản văn.</p>
+                    </div>
+                </div>
+                <div class="box box-2">
+                    <div class="box-content">
+                        <p>Trung thành với những giá trị của bản thân.</p><p>Tản văn phong cách bay bổng (kén người).</p><p>Cố chấp vì những điều mình thích.</p><p>Nhạy cảm, dễ nản lòng và suy diễn.</p><p>Luôn ngại xung đột và va chạm.</p><p>Đôi khi để tâm hồn xa rời thực tế.</p><p>Đang nỗ lực để vượt qua nỗi sợ.</p><p>Thích lắng nghe hơn là nói chuyện.</p><p>Tôn trọng sự khác biệt góc nhìn.</p><p>Thường nghĩ nhiều hơn những gì nói ra.</p>
+                    </div>
+                </div>
+                <div class="box box-3">
+                    <div class="box-content">
+                        <p>Trân trọng những ước mơ thơ ấu vì đó là mảnh ghép tạo nên mình hôm nay.</p><p>Chấp nhận những ngày nhịp sinh học đảo lộn hay giấc ngủ chập chờn.</p><p>Không dùng sự hiểu biết của mình để áp đặt hay khắt khe với ai.</p><p>Mỗi giai đoạn cuộc đời lại mở ra một tầng nhận thức mới.</p><p>Học cách ngồi lại quan sát cảm xúc tiêu cực thay vì né tránh hay chối bỏ.</p><p>Ngưỡng mộ tài năng của người khác và lấy làm động lực.</p><p>Đa chiều tính cách đôi khi thích một mình, thi thoảng mong được ai đó hiểu sâu.</p><p>Ở mỗi thời điểm đều đã đưa ra lựa chọn tốt nhất có thể với góc nhìn khi đó.</p><p>Giữ năng lượng cho mình và chăm sóc thế giới nội tâm.</p><p>Cùng mục tiêu thì kết nối, ngược góc nhìn thì chủ động giữ khoảng cách.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kho-tan-van">
+            <div class="book-wrapper">
+                <article class="essay-item">
+                    <p class="essay-text">
+                        Sự ngưỡng mộ thuần khiết khởi phát từ quá trình định giá phần thưởng tại thể vân, nơi dòng chảy dopamine bùng phát khi ghi nhận một năng lực vượt trội, kích hoạt cảm xúc thăng hoa và thôi thúc hành vi tích cực. Đồng thời, hệ thống tế bào thần kinh phản chiếu tại PMC và SPL tiến hành mô phỏng nội tại các thao tác của hình mẫu, thiết lập nền tảng sinh học thần kinh cho cơ chế tiếp nhận gián tiếp. Toàn bộ tiến trình này chịu sự điều hòa cao cấp từ dlPFC và ACC, giúp chuyển hóa các kích thích cảm xúc ban đầu thành chiến lược tự hoàn thiện bản thân. Trạng thái trên đạt hiệu quả tối ưu khi trục HPA cùng hạch hạnh nhân bị chế ngự, làm triệt tiêu các tín hiệu đe dọa sinh học hay phản ứng từ dACC trước áp lực so sánh, tạo điều kiện cho mạch nhận thức tiếp nhận đối tượng một cách toàn diện và thuần khiết nhất.
+                    </p>
+                </article>
+                <div class="essay-divider">⋆ 𓇼 ⭒</div>
+                <article class="essay-item">
+                    <p class="essay-text">
+                        
+Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần kinh trung ương, nơi những biến động phức tạp của các chất dẫn truyền thần kinh chi phối sâu sắc tư duy lẫn hành vi con người. Vượt lên trên những quy chuẩn chẩn đoán khô khan, mỗi sự rối loạn hay tổn thương tâm lý thực chất đều là tiếng kêu cứu của một hệ sinh học đang chơi vơi trước áp lực sinh tồn. Bên cạnh nền tảng sinh học, các trạng thái này còn chịu sự nhào nặn mạnh mẽ từ vết hằn môi trường và trải nghiệm xã hội. Điều đó đòi hỏi sự đồng hành chuyên môn thông qua việc kết hợp tinh tế giữa liệu pháp tâm lý, sự nâng đỡ cộng đồng và các hoạt chất chuyên biệt, nhằm xoa dịu những đứt gãy và tái thiết lập sự cân bằng mong manh cho bộ não.
+
+                    </p>
+                </article>
+                <div class="essay-divider">⋆ 𓇼 ⭒</div>
+                <article class="essay-item">
+                    <p class="essay-text">
+                        Neurochemistry điều tiết trực tiếp hành vi thấu cảm lành mạnh hay kiệt quệ tâm lý của con người. Khi thiếu sự kiểm soát từ dlPFC trong cơn bão căng thẳng mãn tính, việc tiếp nhận nỗi đau xã hội sẽ kích hoạt quá mức trục HPA, giải phóng liên tục cortisol và adrenaline vào hệ tuần hoàn, dần dẫn đến sự mất cân bằng và suy giảm các chất dẫn truyền thần kinh monoamine. Ở khoảnh khắc kiệt quệ ấy, khi dlPFC gần như ngắt kết nối, bước đệm đầu tiên để tự cứu lấy mình không phải là sự gượng ép hướng thiện, mà là hơi thở chậm và sự chấp nhận hiện tại để hạ nhiệt hệ thần kinh. Khi tâm trí dịu lại, sự chuyển dịch sang lòng trắc ẩn mới đánh thức oxytocin, ức chế hạch hạnh nhân và điều hòa lại nồng độ cortisol để bảo vệ cân bằng nội môi. Cơ chế này tái tạo năng lượng nội tài, đồng thời lan tỏa tín hiệu an toàn để xoa dịu.
+                    </p>
+                </article>
+                <div class="essay-divider">⋆ 𓇼 ⭒</div>
+                <article class="essay-item">
+                    <p class="essay-text">
+                        Adenosine tích tụ tạo ra cảm giác buồn ngủ, GABA dịu dàng ôm lấy bộ não trong giấc ngủ NREM để phục hồi cơ thể, phối hợp nhịp nhàng cùng acetylcholine để kiến tạo nên những chu kỳ giấc ngủ trọn vẹn, bao gồm cả giai đoạn REM sinh ra những giấc mơ. Thế nhưng khi các dược chất hoặc tác nhân kích thích ngoại sinh can thiệp thô bạo vào hệ thống ấy, chu kỳ tự nhiên lập tức bị bóp méo. Các thuốc ức chế thần kinh trung ương giúp người bệnh chìm vào giấc ngủ nhanh chóng, nhưng lại đánh đổi bằng việc làm gián đoạn cấu trúc tự nhiên của REM. Khi thuốc tan, hệ thống kích hoạt cơ chế bù trừ đẩy hoạt động thần kinh phóng thích đột ngột và làm rối loạn nhịp điệu sinh học vốn có của giấc mơ.
+
+
+                    </p>
+                </article>
+                <div class="essay-divider">⋆ 𓇼 ⭒</div>
+                <article class="essay-item">
+                    <p class="essay-text">
+                        Phản ứng căng thẳng quá mức khiến hệ thần kinh giao cảm lập tức kích hoạt trục tuyến thượng thận, duy trì sự giải phóng liên tục cortisol và adrenaline để giữ cơ thể trong trạng thái ứng phó. Phục hồi cân bằng nội môi diễn ra khi hệ thần kinh phó giao cảm can thiệp thông qua chất dẫn truyền acetylcholine, làm giảm nhịp tim và giãn trương lực cơ. Quá trình giải tỏa áp lực này đi kèm với hoạt động của vùng dưới đồi trong việc tổng hợp oxytocin, sau đó vận chuyển xuống thùy sau tuyến yên để phóng thích, phối hợp cùng hệ thống dopamine nhằm ổn định trạng thái tâm sinh lý. Phối hợp đồng thời, nồng độ serotonin ổn định tại các khe synapse đóng vai trò ức chế, kiểm soát phản ứng của hạch hạnh nhân và làm giảm các tín hiệu cảnh báo. Phức hệ điều hòa đồng bộ của hệ thần kinh và nội tiết này giúp cơ thể khôi phục trạng thái an toàn sinh lý, tạo nền tảng vững chắc cho quá trình tự phục hồi.
+
+
+                    </p>
+                </article>
+                <div class="essay-divider">⋆ 𓇼 ⭒</div>
+                <article class="essay-item">
+                    <p class="essay-text">
+                        Sự đồng hành ngắn ngủi giống như một liều thuốc có dược tính mạnh nhưng thời gian bán thải cực kỳ ngắn, chỉ đủ để tạo ra một kích thích ban đầu trước khi nồng độ hoạt chất trong máu tụt xuống ngưỡng không còn tác dụng. Thay vì cố gắng kéo dài thời gian tác dụng bằng cách lạm dụng liều lượng dẫn đến hiện tượng nhờn thuốc hoặc các tác dụng phụ không mong muốn, cơ thể tự động chuyển hóa và đào thải liên kết đó ra khỏi hệ thống để duy trì trạng thái cân bằng nội môi. Việc đứt gãy nhanh chóng này không phải là một sự trừng phạt sinh học, mà là cơ chế bảo vệ receptor của bộ não trước nguy cơ quá tải, giúp ta nhanh chóng trở về trạng thái ổn định và sẵn sàng tiếp nhận những hoạt chất tương thích khác trong tương lai.
+                    </p>
+                </article>
+                <div class="essay-divider">⋆ 𓇼 ⭒</div>
+                <article class="essay-item">
+                    <p class="essay-text">
+                        Enzyme và các chuỗi phản ứng sinh hóa diễn ra thuận lợi hơn khi hệ thần kinh phó giao cảm chiếm ưu thế nhờ trạng thái tâm lý cân bằng, tạo môi trường tối ưu để ty thể phục hồi và duy trì năng lượng sống. Sự ổn định của các tín hiệu thần kinh và nội tiết đóng vai trò điều hòa nội bào, hỗ trợ quá trình tự thực nhằm loại bỏ các đại phân tử hư hỏng và trung hòa gốc tự do. Ngược lại, trạng thái căng thẳng tâm lý mãn tính đẩy hệ thống sinh lý vào chế độ ứng phó khẩn cấp, kích hoạt quá trình giải phóng ồ ạt catecholamine và glucocorticoid vào tuần hoàn máu. Ở cấp độ tế bào, sự dư thừa này làm suy giảm chức năng ty thể, gia tăng nồng độ gốc tự do và gây tổn thương tế bào. Hệ quả là cơ thể rơi vào trạng thái viêm mạn tính cấp độ thấp, tổn thương hàng rào sinh học và thúc đẩy quá trình lão hóa sớm.
+                    </p>
+                </article>
+                <div class="essay-divider">⋆ 𓇼 ⭒</div>
+                <article class="essay-item">
+                    <p class="essay-text">
+                       Soi chiếu qua vô vàn lăng kính của góc nhìn và hệ quy chiếu, nếu ta đứng dưới chân kim tự tháp mà nhìn ngang, trước mắt chỉ là một tam giác sắc nhọn. Thế nhưng khi nhìn từ trên xuống, nó lại hóa thành một hình vuông vững chãi. Góc nhìn chưa bao giờ nằm cố định ở một bề mặt, bởi nó thay đổi hình hài hoàn toàn tùy thuộc vào tọa độ ta đặt mình để quan sát. Chẳng có một bàn cân nào đủ sức đong đếm tổn thương trên đời này. Đối với hệ thần kinh của một cá nhân, nỗi đau lớn nhất họ từng trải qua luôn chiếm trọn vẹn dung lượng chịu đựng, bằng toàn bộ giới hạn và biên độ sinh tồn của chính họ tại thời điểm đó.
+
+
+                    </p>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <div class="floating-letter-btn" onclick="openLetterPopup()" title="Mở bức thư bí mật">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <clipPath id="env-clip">
+                <rect x="18" y="28" width="64" height="44" rx="6" />
+            </clipPath>
+            <rect x="18" y="28" width="64" height="44" rx="6" fill="#78C6E7" stroke="#2C2C2C" stroke-width="2" stroke-linejoin="round"/>
+            <g clip-path="url(#env-clip)">
+                <path d="M 18 28 L 50 49 L 82 28" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M 18 72 L 47 50" stroke="#2C2C2C" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 82 72 L 53 50" stroke="#2C2C2C" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+            <polygon class="envelope-star" points="50,42 52.2,47 58,47.8 53.8,51.8 54.8,57.5 50,54.8 45.2,57.5 46.2,51.8 42,47.8 47.8,47" fill="#FFEE58" stroke="#F57F17" stroke-width="0.8"/>
+        </svg>
+    </div>
+
+    <div class="letter-popup-overlay" id="letter-modal-overlay">
+        <div class="letter-modal">
+            <button class="close-modal-btn" onclick="closeLetterPopup()">✕</button>
+            <svg class="modal-icon-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <clipPath id="env-clip-popup">
+                    <rect x="15" y="38" width="70" height="48" rx="6" />
+                </clipPath>
+                <rect x="30" y="10" width="40" height="50" rx="3" fill="#FFFDF9" stroke="#2C2C2C" stroke-width="1.8"/>
+                <line x1="38" y1="20" x2="62" y2="20" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="38" y1="27" x2="62" y2="27" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="38" y1="34" x2="54" y2="34" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+                <rect x="15" y="38" width="70" height="48" rx="6" fill="#78C6E7" stroke="#2C2C2C" stroke-width="2" stroke-linejoin="round"/>
+                <g clip-path="url(#env-clip-popup)">
+                    <path d="M 15 38 L 50 59 L 85 38" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M 15 86 L 47 62" stroke="#2C2C2C" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M 85 86 L 53 62" stroke="#2C2C2C" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+                <polygon class="envelope-star" points="50,51 52.2,56 58,56.8 53.8,60.8 54.8,66.5 50,63.8 45.2,66.5 46.2,60.8 42,56.8 47.8,56" fill="#FFEE58" stroke="#F57F17" stroke-width="0.8"/>
+            </svg>
+            <div class="modal-title">Ngôi sao nhỏ gửi cậu.</div>
+            <div class="modal-text" id="modal-fortune-text">
+                Bấm nút bên dưới để nhận một gợi ý nhỏ cho ngày mai nhé.
+            </div>
+            <button class="modal-draw-btn" onclick="drawNewFortune()">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C11.45 2 11 2.45 11 3V5C11 5.55 11.45 6 12 6C12.55 6 13 5.55 13 5V3C13 2.45 12.55 2 12 2ZM18.36 4.64C17.97 4.25 17.34 4.25 16.95 4.64L15.54 6.05C15.15 6.44 15.15 7.07 15.54 7.46C15.93 7.85 16.56 7.85 16.95 7.46L18.36 6.05C18.75 5.66 18.75 5.03 18.36 4.64ZM21 11H19C18.45 11 18 11.45 18 12C18 12.55 18.45 13 19 13H21C21.55 13 22 12.55 22 12C22 11.45 21.55 11 21 11ZM12 8C9.79 8 8 9.79 8 12C8 13.84 9.25 15.39 11 15.84V19C11 19.55 11.45 20 12 20C12.55 20 13 19.55 13 19V15.84C14.75 15.39 16 13.84 16 12C16 9.79 14.21 8 12 8ZM12 14C10.9 14 10 13.1 10 12C10 10.9 10.9 10 12 10C13.1 10 14 10.9 14 12C14 13.1 13.1 14 12 14ZM5.64 4.64C5.25 4.25 4.62 4.25 4.23 4.64C3.84 5.03 3.84 5.66 4.23 6.05L5.64 7.46C6.03 7.85 6.66 7.85 7.05 7.46C7.44 7.07 7.44 6.44 7.05 6.05L5.64 4.64ZM3 11H5C5.55 11 6 11.45 6 12C6 12.55 5.55 13 5 13H3C2.45 13 2 12.55 2 12C2 11.45 2.45 11 3 11Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="letter-popup-overlay" id="dict-modal-overlay">
+        <div class="dict-modal">
+            <button class="close-modal-btn" onclick="closeDictPopup()">✕</button>
+            <div class="dict-header-title">Tra cứu</div>
+            <div class="dict-search-box">
+                <input type="text" class="dict-search-input" id="dict-search-input" placeholder="Nhập từ khóa cần tra cứu..." onkeyup="filterDictTable()">
+            </div>
+            <div class="dict-table-container">
+                <table class="dict-table" id="dict-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 8%;">STT</th>
+                            <th style="width: 22%;">TỪ KHÓA</th>
+                            <th style="width: 30%;">TÊN ĐẦY ĐỦ</th>
+                            <th style="width: 40%;">Ý NGHĨA CHUYÊN NGÀNH</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dict-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dictData = [
+ { stt: 1, keyword: "PMC", origin: "Premotor Cortex", meaning: "Vùng vận động tiền vận động (lập kế hoạch vận động)." },
+{ stt: 2, keyword: "SPL", origin: "Superior Parietal Lobule", meaning: "Thùy đỉnh trên (tích hợp giác quan, không gian)." },
+{ stt: 3, keyword: "ACC", origin: "Anterior Cingulate Cortex", meaning: "Vùng vỏ não vành trước (điều hòa cảm xúc, nhận thức)." },
+{ stt: 4, keyword: "HPA", origin: "Hypothalamic-Pituitary-Adrenal axis", meaning: "Trục hạ đồi - tuyến yên - tuyến thượng thận (trục điều hòa stress)." },
+{ stt: 5, keyword: "GABA", origin: "Gamma-Aminobutyric Acid", meaning: "Chất ức chế thần kinh chính, giúp não bộ dịu lại." },
+{ stt: 6, keyword: "NREM", origin: "Non-Rapid Eye Movement", meaning: "Giấc ngủ không chuyển động mắt nhanh (ngủ sâu phục hồi)." },
+{ stt: 7, keyword: "REM", origin: "Rapid Eye Movement", meaning: "Giấc ngủ chuyển động mắt nhanh (giai đoạn sinh ra giấc mơ)." },
+{ stt: 8, keyword: "dACC", origin: "Dorsal Anterior Cingulate Cortex", meaning: "Vùng vỏ não vành trước lưng (xử lý xung đột, nỗi đau xã hội)." },
+{ stt: 9, keyword: "dlPFC", origin: "Dorsolateral Prefrontal Cortex", meaning: "Vùng vỏ não trước trán bên lưng (trung tâm điều hành lý trí)." },
+{ stt: 10, keyword: "dopamine", origin: "Dopamine", meaning: "Chất dẫn truyền thần kinh chi phối phần thưởng, động lực và cảm xúc thăng hoa." },
+{ stt: 11, keyword: "Neurochemistry", origin: "Neurochemistry", meaning: "Hóa học thần kinh." },
+{ stt: 12, keyword: "cortisol", origin: "Cortisol", meaning: "Hormone stress do tuyến thượng thận tiết ra." },
+{ stt: 13, keyword: "adrenaline", origin: "Adrenaline (Epinephrine)", meaning: "Hormone kích hoạt phản ứng \"chiến hay chạy\"." },
+{ stt: 14, keyword: "monoamine", origin: "Monoamine", meaning: "Nhóm chất dẫn truyền thần kinh điều hòa tâm trạng." },
+{ stt: 15, keyword: "oxytocin", origin: "Oxytocin", meaning: "Hormone gắn kết tình cảm, niềm tin và sự xoa dịu." },
+{ stt: 16, keyword: "Adenosine", origin: "Adenosine", meaning: "Phân tử sinh học tích tụ tạo cảm giác buồn ngủ." },
+{ stt: 17, keyword: "acetylcholine", origin: "Acetylcholine", meaning: "Chất dẫn truyền thần kinh tham gia điều hòa chu kỳ giấc ngủ, nhịp tim và giãn trương lực cơ." },
+{ stt: 18, keyword: "serotonin", origin: "Serotonin", meaning: "Chất dẫn truyền thần kinh giữ ổn định tâm trạng, bình yên." },
+{ stt: 19, keyword: "synapse", origin: "Synapse", meaning: "Khe synapse (nơi truyền tín hiệu giữa các neuron)." },
+{ stt: 20, keyword: "Enzyme", origin: "Enzyme", meaning: "Chất xúc tác sinh học trong các phản ứng hóa học." },
+{ stt: 21, keyword: "catecholamine", origin: "Catecholamine", meaning: "Nhóm chất dẫn truyền thần kinh ứng phó stress cấp tính." },
+{ stt: 22, keyword: "glucocorticoid", origin: "Glucocorticoid", meaning: "Nhóm hormone steroid tham gia chuyển hóa và chống stress." }
+
+        ];
+
+        function renderDictTable(data) {
+            const tbody = document.getElementById('dict-table-body');
+            tbody.innerHTML = '';
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: bold; text-align: center;">${item.stt}</td>
+                    <td style="font-weight: bold;">${item.keyword}</td>
+                    <td>${item.origin}</td>
+                    <td>${item.meaning}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterDictTable() {
+            const query = document.getElementById('dict-search-input').value.toLowerCase();
+            const filtered = dictData.filter(item => 
+                item.keyword.toLowerCase().includes(query) || 
+                item.origin.toLowerCase().includes(query) || 
+                item.meaning.toLowerCase().includes(query)
+            );
+            renderDictTable(filtered);
+        }
+
+        renderDictTable(dictData);
+
+        const dictOverlay = document.getElementById('dict-modal-overlay');
+        const dictBtn = document.getElementById('dict-btn');
+
+        dictBtn.addEventListener('click', () => {
+            dictOverlay.classList.add('active');
+            document.getElementById('dict-search-input').value = '';
+            renderDictTable(dictData);
+        });
+
+        function closeDictPopup() {
+            dictOverlay.classList.remove('active');
+        }
+
+        dictOverlay.addEventListener('click', (e) => {
+            if (e.target === dictOverlay) closeDictPopup();
+        });
+
+        const sparkleColors = ['#FFEE58', '#38BDF8', '#FFF59D', '#34D399', '#FFA726'];
+        let lastSparkleTime = 0;
+
+        window.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastSparkleTime > 40) {
+                createSparkle(e.clientX, e.clientY);
+                lastSparkleTime = now;
+            }
+            resetIdleTimer();
+        });
+
+        window.addEventListener('scroll', resetIdleTimer);
+        window.addEventListener('click', resetIdleTimer);
+
+        function createSparkle(x, y) {
+            const particle = document.createElement('div');
+            particle.classList.add('sparkle-particle');
+            
+            const size = Math.random() * 8 + 6;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            const offsetX = (Math.random() - 0.5) * 12;
+            const offsetY = (Math.random() - 0.5) * 12;
+            particle.style.left = `${x + offsetX}px`;
+            particle.style.top = `${y + offsetY}px`;
+            
+            const randomColor = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+            particle.style.backgroundColor = randomColor;
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => { particle.remove(); }, 800);
+        }
+
+        const musicBtn = document.getElementById('music-btn');
+        const themeBtn = document.getElementById('theme-btn');
+        const bgMusic = document.getElementById('bg-music');
+
+        bgMusic.volume = 0.25;
+        let isPlaying = false;
+
+        function playCurrentMusic() {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicBtn.innerHTML = '🍃';
+                musicBtn.title = 'Tắt nhạc';
+            }).catch(err => {
+                console.log('Lỗi phát nhạc:', err);
+            });
+        }
+
+        function pauseMusic() {
+            bgMusic.pause();
+            isPlaying = false;
+            musicBtn.classList.remove('playing');
+            musicBtn.innerHTML = '🍃';
+            musicBtn.title = 'Bật nhạc thư giãn';
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                playCurrentMusic();
+            } else {
+                pauseMusic();
+            }
+        });
+
+        themeBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            
+            themeBtn.innerHTML = isDark ? '☀️' : '🌙';
+            themeBtn.title = isDark ? 'Chế độ Ngày' : 'Chế độ Đêm';
+        });
+
+        let idleTimer;
+
+        function resetIdleTimer() {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(triggerIdleEasterEgg, 30000);
+        }
+
+        function triggerIdleEasterEgg() {
+            const isDark = document.body.classList.contains('dark-mode');
+            if (isDark) {
+                createShootingStar();
+            } else {
+                burstExtraLeaves();
+            }
+            resetIdleTimer();
+        }
+
+        function createShootingStar() {
+            const star = document.createElement('div');
+            star.classList.add('shooting-star');
+            star.style.setProperty('--startX', `${Math.random() * 40 + 60}vw`);
+            star.style.setProperty('--startY', `${Math.random() * 30 + 5}vh`);
+            document.body.appendChild(star);
+            setTimeout(() => star.remove(), 2000);
+        }
+
+        function burstExtraLeaves() {
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createSingleLeaf, i * 300);
+            }
+        }
+
+        resetIdleTimer();
+
+        const leavesContainer = document.getElementById('autumn-leaves');
+        const numLeaves = 140;
+        const leafColors = [
+            { fill: '#E65100', vein: '#8D2400' }, 
+            { fill: '#F57C00', vein: '#9A3400' }, 
+            { fill: '#FF9800', vein: '#A04000' }, 
+            { fill: '#FB8C00', vein: '#B33900' }, 
+            { fill: '#D84315', vein: '#6D1B00' }, 
+            { fill: '#BF360C', vein: '#4E1000' }  
+        ];
+
+        const leafOutline = "M 50 68 L 54 75 L 61 74 L 56 67 L 69 71 L 74 63 L 64 56 L 76 53 L 95 44 L 81 38 L 76 30 L 61 31 L 67 19 L 58 19 L 50 5 L 42 19 L 33 19 L 39 31 L 24 30 L 19 38 L 5 44 L 24 53 L 36 56 L 26 63 L 31 71 L 44 67 L 39 75 Z";
+        const leafStem = "M 50 66 L 48.5 98";
+        const leafVeins = "M 50 68 L 50 12 M 50 68 L 75 32 M 50 68 L 25 32 M 50 68 L 82 48 M 50 68 L 18 48 M 50 45 L 60 28 M 50 45 L 40 28 M 50 55 L 70 42 M 50 55 L 30 42 M 50 30 L 56 18 M 50 30 L 44 18";
+
+        function createSingleLeaf() {
+            const wrapper = document.createElement('div');
+            wrapper.classList.add('maple-leaf-wrapper');
+            
+            wrapper.style.setProperty('--startX', `${Math.random() * 120 - 10}vw`);
+            wrapper.style.setProperty('--duration', `${Math.random() * 18 + 20}s`);
+            wrapper.style.setProperty('--delay', `0s`);
+            wrapper.style.setProperty('--drift', `${(Math.random() - 0.5) * 32}vw`);
+            
+            const size = Math.random() * 22 + 24;
+            wrapper.style.setProperty('--size', `${size}px`);
+            wrapper.style.setProperty('--rotDuration', `${Math.random() * 8 + 6}s`);
+
+            const palette = leafColors[Math.floor(Math.random() * leafColors.length)];
+
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.classList.add('maple-svg');
+            svg.setAttribute('viewBox', '0 0 100 100');
+            svg.style.fill = 'none';
+
+            const bodyPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            bodyPath.setAttribute('d', leafOutline);
+            bodyPath.setAttribute('fill', palette.fill);
+
+            const stemPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            stemPath.setAttribute('d', leafStem);
+            stemPath.setAttribute('stroke', palette.vein);
+            stemPath.setAttribute('stroke-width', '2.5');
+            stemPath.setAttribute('stroke-linecap', 'round');
+
+            const veinPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            veinPath.setAttribute('d', leafVeins);
+            veinPath.setAttribute('stroke', palette.vein);
+            veinPath.setAttribute('stroke-width', '1.2');
+            veinPath.setAttribute('stroke-linecap', 'round');
+            veinPath.setAttribute('stroke-linejoin', 'round');
+            veinPath.setAttribute('opacity', '0.7');
+
+            svg.appendChild(bodyPath);
+            svg.appendChild(stemPath);
+            svg.appendChild(veinPath);
+
+            wrapper.appendChild(svg);
+            leavesContainer.appendChild(wrapper);
+        }
+
+        for (let i = 0; i < numLeaves; i++) {
+            createSingleLeaf();
+        }
+
+        const starsContainer = document.getElementById('night-stars');
+        const numStars = 380;
+        for (let i = 0; i < numStars; i++) {
+            const star = document.createElement('div');
+            star.classList.add('sky-star');
+            const size = Math.random() * 2.2 + 0.8;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 1.5}s`);
+            star.style.setProperty('--delay', `${Math.random() * 4}s`);
+            starsContainer.appendChild(star);
+        }
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('time-display').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+        }
+        setInterval(updateClock, 1000); updateClock();
+
+        function generateWavyPath(width, height, step, amp) {
+            const padding = amp + 3;
+            const w = width - padding * 2; const h = height - padding * 2;
+            let d = `M ${padding} ${padding} `;
+            let stepsX = Math.round(w / step); let stepW = w / stepsX;
+            for (let i = 0; i < stepsX; i++) {
+                d += `Q ${padding + i * stepW + stepW / 2} ${padding + (i % 2 === 0 ? -amp : amp)}, ${padding + (i + 1) * stepW} ${padding} `;
+            }
+            let stepsY = Math.round(h / step); let stepH = h / stepsY;
+            for (let i = 0; i < stepsY; i++) {
+                d += `Q ${padding + w + (i % 2 === 0 ? amp : -amp)} ${padding + i * stepH + stepH / 2}, ${padding + w} ${padding + (i + 1) * stepH} `;
+            }
+            for (let i = stepsX; i > 0; i--) {
+                d += `Q ${padding + (i - 1) * stepW + stepW / 2} ${padding + h + (i % 2 === 0 ? amp : -amp)}, ${padding + (i - 1) * stepW} ${padding + h} `;
+            }
+            for (let i = stepsY; i > 0; i--) {
+                d += `Q ${padding + (i % 2 === 0 ? -amp : amp)} ${padding + (i - 1) * stepH + stepH / 2}, ${padding} ${padding + (i - 1) * stepH} `;
+            }
+            return d + 'Z';
+        }
+
+        function renderWavyBorders() {
+            document.querySelectorAll('.box').forEach(box => {
+                const oldSvg = box.querySelector('.wavy-svg');
+                if (oldSvg) oldSvg.remove();
+                const w = box.clientWidth; const h = box.clientHeight;
+                if (!w || !h) return;
+                const svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                svgEl.setAttribute("class", "wavy-svg");
+                svgEl.setAttribute("viewBox", `0 0 ${w} ${h}`);
+                svgEl.innerHTML = `<path class="wavy-path" d="${generateWavyPath(w, h, 14, 3)}" />`;
+                box.insertBefore(svgEl, box.firstChild);
+            });
+        }
+        window.addEventListener('DOMContentLoaded', renderWavyBorders);
+        window.addEventListener('resize', renderWavyBorders);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.essay-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        const letterOverlay = document.getElementById('letter-modal-overlay');
+        const modalText = document.getElementById('modal-fortune-text');
+        
+        const fortunes = [
+            "Pha một ly đồ uống mới và thưởng thức chậm rãi.",
+            "Nghe một album nhạc từ đầu đến cuối.",
+            "Tắm nước ấm lâu hơn bình thường với sữa tắm thơm.",
+            "Đi dạo công viên không mang theo điện thoại.",
+            "Thắp nến thơm và nằm nghe âm thanh tự nhiên.",
+            "Đọc mười trang sách thuộc thể loại lạ.",
+            "Ngắm mây trời hoặc hoàng hôn từ ban công.",
+            "Thực hiện hít thở sâu hoặc thiền định ngắn.",
+            "Thử làm đồ thủ công mini trong ba mươi phút.",
+            "Tắt thông báo điện thoại trong hai tiếng.",
+            "Vẽ nguệch ngoạc hoặc tô màu vào sách.",
+            "Viết nhật ký xả rác không cần trau chuốt.",
+            "Chụp năm bức ảnh nghệ thuật vật thể quanh nhà.",
+            "Học một từ vựng hoặc cấu trúc câu mới.",
+            "Nghe một tập podcast truyền cảm hứng ngắn.",
+            "Nấu món ăn mới từ nguyên liệu có sẵn.",
+            "Gấp giấy origami hoặc làm đồ handmade.",
+            "Lên ý tưởng cho chuyến du lịch trong mơ.",
+            "Chơi các trò chơi giải đố rèn luyện trí tuệ.",
+            "Tạo danh sách phát nhạc theo chủ đề độc lạ.",
+            "Dọn dẹp và sắp xếp lại góc làm việc.",
+            "Thay đổi vị trí đồ đạc trong phòng ngủ.",
+            "Giặt giũ và phơi chăn gối dưới ánh nắng.",
+            "Tập thể dục nhẹ nhàng hoặc nhảy theo nhạc.",
+            "Chăm sóc da kỹ càng hơn thường ngày.",
+            "Lọc lại ảnh và xóa bớt ảnh trùng lặp.",
+            "Dọn rác và sắp xếp lại thư mục máy tính.",
+            "Vệ sinh màn hình điện thoại và máy tính.",
+            "Lên danh sách việc cần làm cho ngày mai.",
+            "Uống nước đầy và vươn vai thật sâu.",
+            "Nhắn tin hỏi thăm người bạn cũ lâu ngày.",
+            "Gửi lời khen chân thành cho ai đó.",
+            "Đến một quán cà phê mới một mình.",
+            "Ghé thăm hiệu sách và đọc lướt vài trang.",
+            "Đi chợ mua một loại quả chưa từng ăn.",
+            "Quyên góp những món đồ không còn dùng.",
+            "Gọi điện thoại cho người thân trong gia đình.",
+            "Ngồi quán vỉa hè quan sát dòng người qua."
+        ];
+
+        function openLetterPopup() {
+            letterOverlay.classList.add('active');
+            drawNewFortune();
+        }
+
+        function closeLetterPopup() {
+            letterOverlay.classList.remove('active');
+        }
+
+        letterOverlay.addEventListener('click', (e) => {
+            if (e.target === letterOverlay) closeLetterPopup();
+        });
+
+        function drawNewFortune() {
+            modalText.style.opacity = '0';
+            setTimeout(() => {
+                const randomMsg = fortunes[Math.floor(Math.random() * fortunes.length)];
+                modalText.textContent = randomMsg;
+                modalText.style.opacity = '1';
+            }, 300);
+        }
+    </script>
+</body>
+</html>
