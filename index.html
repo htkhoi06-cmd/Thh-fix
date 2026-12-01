@@ -92,18 +92,13 @@
             cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23FFD54F' stroke='%23295B3F' stroke-width='1.5'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>") 12 12, pointer !important;
         }
 
-        .sparkle-particle {
+        #sparkle-canvas {
             position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 99999;
-            border-radius: 50%;
-            animation: fadeSparkle 0.8s forwards ease-out;
-            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-        }
-
-        @keyframes fadeSparkle {
-            0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(120deg); }
         }
 
         @keyframes starTwinkleEffect {
@@ -124,15 +119,19 @@
             pointer-events: none;
             z-index: 10; 
             opacity: 1;
+            contain: layout style;
             transition: opacity 0.5s ease;
         }
 
-        body.dark-mode .day-autumn-leaves { opacity: 0; }
+        body.dark-mode .day-autumn-leaves { opacity: 0; visibility: hidden; }
+        body.dark-mode .maple-leaf-wrapper,
+        body.dark-mode .maple-svg { animation-play-state: paused; }
 
         .maple-leaf-wrapper {
             position: absolute;
             left: var(--startX);
             top: -12vh;
+            will-change: transform, opacity;
             animation: fallAndSwing var(--duration) infinite ease-in-out var(--delay);
             opacity: 0.95;
         }
@@ -140,7 +139,7 @@
         .maple-svg {
             width: var(--size);
             height: var(--size);
-            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.18));
+            will-change: transform;
             animation: rotateLeaf var(--rotDuration) infinite ease-in-out var(--delay);
         }
 
@@ -167,18 +166,21 @@
             transition: opacity 0.5s ease;
         }
 
+        body:not(.dark-mode) .night-sky-stars { visibility: hidden; }
+        body:not(.dark-mode) .sky-star { animation-play-state: paused; }
         body.dark-mode .night-sky-stars { opacity: 1; }
 
         .sky-star {
             position: absolute;
             background: #ffffff;
             border-radius: 50%;
+            will-change: transform, opacity;
             animation: twinkleStar var(--duration) infinite ease-in-out var(--delay);
         }
 
         @keyframes twinkleStar {
-            0%, 100% { opacity: 0.15; transform: scale(0.7); }
-            50% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 8px #fff, 0 0 12px #38BDF8; }
+            0%, 100% { opacity: 0.2; transform: scale(0.7); }
+            50% { opacity: 1; transform: scale(1.4); }
         }
 
         .shooting-star {
@@ -284,12 +286,11 @@
             position: relative;
             filter: drop-shadow(0 6px 14px var(--box-shadow-color));
             flex-shrink: 0;
-            transition: filter 0.3s ease;
+            will-change: transform;
         }
 
         .box:hover {
             animation: boxUltraGentle 0.4s infinite linear;
-            filter: drop-shadow(0 8px 18px var(--box-shadow-color));
         }
 
         .box-1 { width: 16%; }
@@ -687,6 +688,7 @@
 </head>
 <body>
 
+    <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
     <div class="day-autumn-leaves" id="autumn-leaves"></div>
     <div class="night-sky-stars" id="night-stars"></div>
 
@@ -940,40 +942,101 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
         });
 
         const sparkleColors = ['#FFEE58', '#38BDF8', '#FFF59D', '#34D399', '#FFA726'];
+        const sparkleCanvas = document.getElementById('sparkle-canvas');
+        const sparkleCtx = sparkleCanvas.getContext('2d');
+        const sparkleParticles = [];
+        let sparkleRafId = null;
         let lastSparkleTime = 0;
+        let lastIdleResetTime = 0;
+
+        function resizeSparkleCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            sparkleCanvas.width = Math.floor(window.innerWidth * dpr);
+            sparkleCanvas.height = Math.floor(window.innerHeight * dpr);
+            sparkleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeSparkleCanvas();
+        window.addEventListener('resize', resizeSparkleCanvas, { passive: true });
+
+        function drawStarShape(ctx, cx, cy, outerRadius, innerRadius) {
+            let rot = -Math.PI / 2;
+            const step = Math.PI / 5;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+            for (let i = 0; i < 5; i++) {
+                ctx.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+                rot += step;
+                ctx.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
+                rot += step;
+            }
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function animateSparkles(now) {
+            sparkleCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            for (let i = sparkleParticles.length - 1; i >= 0; i--) {
+                const p = sparkleParticles[i];
+                const age = now - p.born;
+                if (age >= p.life) {
+                    sparkleParticles.splice(i, 1);
+                    continue;
+                }
+                const t = age / p.life;
+                const easeOut = 1 - Math.pow(1 - t, 2);
+                const alpha = 1 - t;
+                const scale = 1 - 0.8 * easeOut;
+                const rotation = (120 * Math.PI / 180) * easeOut;
+
+                sparkleCtx.save();
+                sparkleCtx.globalAlpha = alpha;
+                sparkleCtx.fillStyle = p.color;
+                sparkleCtx.translate(p.x, p.y);
+                sparkleCtx.rotate(rotation);
+                sparkleCtx.scale(scale, scale);
+                drawStarShape(sparkleCtx, 0, 0, p.radius, p.radius * 0.42);
+                sparkleCtx.restore();
+            }
+
+            if (sparkleParticles.length > 0) {
+                sparkleRafId = requestAnimationFrame(animateSparkles);
+            } else {
+                sparkleRafId = null;
+            }
+        }
+
+        function createSparkle(x, y) {
+            if (sparkleParticles.length >= 40) {
+                sparkleParticles.shift();
+            }
+            sparkleParticles.push({
+                x: x + (Math.random() - 0.5) * 12,
+                y: y + (Math.random() - 0.5) * 12,
+                radius: (Math.random() * 8 + 6) * 0.5,
+                color: sparkleColors[Math.floor(Math.random() * sparkleColors.length)],
+                born: performance.now(),
+                life: 700
+            });
+            if (!sparkleRafId) {
+                sparkleRafId = requestAnimationFrame(animateSparkles);
+            }
+        }
 
         window.addEventListener('mousemove', (e) => {
-            const now = Date.now();
-            if (now - lastSparkleTime > 40) {
+            const now = performance.now();
+            if (now - lastSparkleTime > 38) {
                 createSparkle(e.clientX, e.clientY);
                 lastSparkleTime = now;
             }
-            resetIdleTimer();
-        });
+            if (now - lastIdleResetTime > 1000) {
+                resetIdleTimer();
+                lastIdleResetTime = now;
+            }
+        }, { passive: true });
 
-        window.addEventListener('scroll', resetIdleTimer);
+        window.addEventListener('scroll', resetIdleTimer, { passive: true });
         window.addEventListener('click', resetIdleTimer);
-
-        function createSparkle(x, y) {
-            const particle = document.createElement('div');
-            particle.classList.add('sparkle-particle');
-            
-            const size = Math.random() * 8 + 6;
-            particle.style.width = `${size}px`;
-            particle.style.height = `${size}px`;
-            
-            const offsetX = (Math.random() - 0.5) * 12;
-            const offsetY = (Math.random() - 0.5) * 12;
-            particle.style.left = `${x + offsetX}px`;
-            particle.style.top = `${y + offsetY}px`;
-            
-            const randomColor = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
-            particle.style.backgroundColor = randomColor;
-            
-            document.body.appendChild(particle);
-            
-            setTimeout(() => { particle.remove(); }, 800);
-        }
 
         const musicBtn = document.getElementById('music-btn');
         const themeBtn = document.getElementById('theme-btn');
@@ -1045,14 +1108,14 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
 
         function burstExtraLeaves() {
             for (let i = 0; i < 8; i++) {
-                setTimeout(createSingleLeaf, i * 300);
+                setTimeout(() => createSingleLeaf(true), i * 300);
             }
         }
 
         resetIdleTimer();
 
         const leavesContainer = document.getElementById('autumn-leaves');
-        const numLeaves = 140;
+        const numLeaves = 35;
         const leafColors = [
             { fill: '#E65100', vein: '#8D2400' }, 
             { fill: '#F57C00', vein: '#9A3400' }, 
@@ -1066,18 +1129,26 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
         const leafStem = "M 50 66 L 48.5 98";
         const leafVeins = "M 50 68 L 50 12 M 50 68 L 75 32 M 50 68 L 25 32 M 50 68 L 82 48 M 50 68 L 18 48 M 50 45 L 60 28 M 50 45 L 40 28 M 50 55 L 70 42 M 50 55 L 30 42 M 50 30 L 56 18 M 50 30 L 44 18";
 
-        function createSingleLeaf() {
+        function createSingleLeaf(temporary = false) {
             const wrapper = document.createElement('div');
             wrapper.classList.add('maple-leaf-wrapper');
+
+            const durationSec = Math.random() * 18 + 20;
+            const delaySec = temporary ? 0 : -(Math.random() * durationSec);
             
             wrapper.style.setProperty('--startX', `${Math.random() * 120 - 10}vw`);
-            wrapper.style.setProperty('--duration', `${Math.random() * 18 + 20}s`);
-            wrapper.style.setProperty('--delay', `0s`);
+            wrapper.style.setProperty('--duration', `${durationSec.toFixed(2)}s`);
+            wrapper.style.setProperty('--delay', `${delaySec.toFixed(2)}s`);
             wrapper.style.setProperty('--drift', `${(Math.random() - 0.5) * 32}vw`);
             
             const size = Math.random() * 22 + 24;
             wrapper.style.setProperty('--size', `${size}px`);
             wrapper.style.setProperty('--rotDuration', `${Math.random() * 8 + 6}s`);
+
+            if (temporary) {
+                wrapper.style.animationIterationCount = '1';
+                wrapper.addEventListener('animationend', () => wrapper.remove(), { once: true });
+            }
 
             const palette = leafColors[Math.floor(Math.random() * leafColors.length)];
 
@@ -1117,7 +1188,7 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
         }
 
         const starsContainer = document.getElementById('night-stars');
-        const numStars = 380;
+        const numStars = 120;
         for (let i = 0; i < numStars; i++) {
             const star = document.createElement('div');
             star.classList.add('sky-star');
@@ -1172,7 +1243,11 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
             });
         }
         window.addEventListener('DOMContentLoaded', renderWavyBorders);
-        window.addEventListener('resize', renderWavyBorders);
+        let resizeWavyTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeWavyTimer);
+            resizeWavyTimer = setTimeout(renderWavyBorders, 150);
+        });
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
