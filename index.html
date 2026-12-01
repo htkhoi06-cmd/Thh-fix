@@ -4,48 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thanh Hiền</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-color: #F4F8F6;          
-            --text-main: #1A2B3C;        
-            --text-muted: #3D524E;       
-            --primary-blue: #1D5373;     
-            --accent-green: #295B3F;     
-            --border-color: #C0D6CF;
+            --bg-color: #F4F8F6;
+            --bg-gradient: radial-gradient(circle at 15% 15%, rgba(167, 243, 208, 0.25), transparent 45%),
+                           radial-gradient(circle at 85% 20%, rgba(186, 230, 253, 0.35), transparent 50%),
+                           linear-gradient(180deg, #F6FAF8 0%, #EFF6F3 55%, #FAF6EC 100%);
+            --text-main: #1A2B3C;
+            --text-muted: #4A635E;
+            --primary-blue: #1D5373;
+            --accent-green: #295B3F;
+            --accent-amber: #D97706;
+            --border-color: rgba(145, 203, 237, 0.48);
+            --subtle-border: rgba(41, 91, 63, 0.12);
             --card-bg: #FFFFFF;
-            --font-serif: 'Cormorant Garamond', serif;
+            --card-glass: rgba(255, 255, 255, 0.84);
+            --book-bg: rgba(255, 253, 249, 0.92);
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-essay: 'Lora', Georgia, serif;
+            --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
             --font-main: 'Patrick Hand', cursive, sans-serif;
-            --box-shadow-color: rgba(163, 216, 244, 0.3);
-            --letter-bg: #FFFDF9;
+            --essay-size: 1.12rem;
+            --box-shadow-color: rgba(29, 83, 115, 0.10);
+            --letter-bg: #FFFDF8;
             --shone-yellow: #FFEE58;
             --scrollbar-bg: #E2EFF0;
             --scrollbar-thumb: #8EB8AD;
             --table-header-bg: #EAF3EC;
-            --table-row-alt: #F1F7FB;
+            --table-row-alt: #F4F9FC;
             --table-border: #D1E2DD;
+            --chip-bg: rgba(29, 83, 115, 0.08);
+            --chip-border: rgba(29, 83, 115, 0.22);
         }
 
         body.dark-mode {
-            --bg-color: #0F172A;          
-            --text-main: #E2E8F0;        
-            --text-muted: #94A3B8;       
-            --primary-blue: #38BDF8;     
-            --accent-green: #34D399;     
-            --border-color: #334155;
-            --card-bg: #1E293B;
-            --box-shadow-color: rgba(15, 23, 42, 0.6);
-            --letter-bg: #1E293B;
+            --bg-color: #091120;
+            --bg-gradient: radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.12), transparent 45%),
+                           radial-gradient(circle at 80% 35%, rgba(52, 211, 153, 0.08), transparent 45%),
+                           linear-gradient(180deg, #091120 0%, #0E192E 55%, #0B1525 100%);
+            --text-main: #E6EDF7;
+            --text-muted: #94A8BE;
+            --primary-blue: #38BDF8;
+            --accent-green: #34D399;
+            --accent-amber: #FBBF24;
+            --border-color: rgba(56, 189, 248, 0.28);
+            --subtle-border: rgba(148, 163, 184, 0.16);
+            --card-bg: #162238;
+            --card-glass: rgba(20, 32, 54, 0.80);
+            --book-bg: rgba(18, 29, 49, 0.88);
+            --box-shadow-color: rgba(3, 7, 18, 0.55);
+            --letter-bg: #18253D;
             --shone-yellow: #FFB300;
-            --scrollbar-bg: #131C2E;
+            --scrollbar-bg: #111A2C;
             --scrollbar-thumb: #2563EB;
-            --table-header-bg: #1A2E26;
-            --table-row-alt: #162235;
-            --table-border: #334155;
+            --table-header-bg: #162C2B;
+            --table-row-alt: #132037;
+            --table-border: #2B3B55;
+            --chip-bg: rgba(56, 189, 248, 0.12);
+            --chip-border: rgba(56, 189, 248, 0.30);
         }
 
         /* THANH HIỀN */
@@ -72,9 +93,11 @@
 
         body {
             background-color: var(--bg-color);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
             color: var(--text-main);
-            font-family: var(--font-main);
-            line-height: 1.8;
+            font-family: var(--font-ui);
+            line-height: 1.75;
             padding: 0 20px;
             min-height: 100vh;
             position: relative;
@@ -88,8 +111,20 @@
             color: var(--text-main);
         }
 
-        button, a, .custom-star, .big-star-main, .box {
+        button, a, .custom-star, .big-star-main, .box, .floating-letter-btn, .term-chip {
             cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23FFD54F' stroke='%23295B3F' stroke-width='1.5'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>") 12 12, pointer !important;
+        }
+
+        #reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-green), var(--primary-blue), var(--shone-yellow));
+            z-index: 10001;
+            transition: width 0.08s linear;
+            pointer-events: none;
         }
 
         #sparkle-canvas {
@@ -117,7 +152,7 @@
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none;
-            z-index: 10; 
+            z-index: 1;
             opacity: 1;
             contain: layout style;
             transition: opacity 0.5s ease;
@@ -133,7 +168,7 @@
             top: -12vh;
             will-change: transform, opacity;
             animation: fallAndSwing var(--duration) infinite ease-in-out var(--delay);
-            opacity: 0.95;
+            opacity: 0.92;
         }
 
         .maple-svg {
@@ -145,8 +180,8 @@
 
         @keyframes fallAndSwing {
             0% { transform: translateY(0) translateX(0); opacity: 0; }
-            10% { opacity: 0.95; }
-            90% { opacity: 0.95; }
+            10% { opacity: 0.92; }
+            90% { opacity: 0.92; }
             100% { transform: translateY(112vh) translateX(var(--drift)); opacity: 0; }
         }
 
@@ -161,7 +196,7 @@
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none;
-            z-index: 1; 
+            z-index: 1;
             opacity: 0;
             transition: opacity 0.5s ease;
         }
@@ -204,38 +239,62 @@
             100% { transform: translateX(-450px) translateY(320px) rotate(-35deg) scaleX(1.2); opacity: 0; }
         }
 
+        /* FLOATING GLASS DOCK */
         .top-controls {
             position: fixed;
-            top: 20px; left: 20px;
+            top: 18px;
+            left: 18px;
             z-index: 9999;
             display: flex;
-            gap: 12px;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            background: var(--card-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            box-shadow: 0 10px 28px var(--box-shadow-color);
         }
 
         .control-btn {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            background: transparent;
+            border: 1px solid transparent;
             color: var(--text-main);
-            width: 48px;
-            height: 48px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            font-size: 1.3rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
+            font-size: 1.15rem;
+            transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .control-btn:hover { 
-            transform: scale(1.1); 
-            box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        .control-btn.font-btn {
+            font-family: var(--font-ui);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.08);
+            background: var(--chip-bg);
+            border-color: var(--chip-border);
+        }
+
+        .control-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--subtle-border);
         }
 
         .control-btn.playing {
             animation: spinRecord 8s infinite linear;
             border-color: var(--accent-green);
-            box-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
+            background: rgba(52, 211, 153, 0.14);
+            box-shadow: 0 0 12px rgba(52, 211, 153, 0.35);
         }
 
         @keyframes spinRecord {
@@ -243,14 +302,131 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 960px;
             margin: 0 auto;
-            padding: 40px 0 80px 0;
+            padding: 88px 0 96px 0;
             position: relative;
-            z-index: 2;
+            z-index: 4;
         }
 
-        section { margin: 60px 0; }
+        section { margin: 44px 0; }
+
+        /* EDITORIAL HERO BANNER */
+        .hero-card {
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--card-glass);
+            box-shadow: 0 22px 50px var(--box-shadow-color);
+            margin-bottom: 36px;
+        }
+
+        .hero-media {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%;
+            display: block;
+            transition: filter 0.4s ease, transform 0.8s ease;
+        }
+
+        .hero-card:hover .hero-media img {
+            transform: scale(1.025);
+        }
+
+        body.dark-mode .hero-media img {
+            filter: brightness(0.72) contrast(1.06) saturate(0.9);
+        }
+
+        .hero-scrim {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                rgba(255, 255, 255, 0.04) 0%,
+                rgba(244, 248, 246, 0.38) 55%,
+                var(--card-bg) 100%);
+            pointer-events: none;
+        }
+
+        body.dark-mode .hero-scrim {
+            background: linear-gradient(180deg,
+                rgba(9, 17, 32, 0.15) 0%,
+                rgba(15, 23, 42, 0.6) 55%,
+                var(--card-bg) 100%);
+        }
+
+        .hero-body {
+            position: relative;
+            padding: 6px 36px 28px 36px;
+            margin-top: -54px;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            background: var(--card-glass);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--primary-blue);
+            letter-spacing: -0.01em;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-main);
+            font-size: 1.22rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .hero-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 440px;
+            justify-content: flex-end;
+        }
+
+        .hero-pill {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            padding: 5px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
 
         @keyframes starUltraGentle {
             0% { transform: translate(0, 0) scale(1.02); }
@@ -261,11 +437,9 @@
         }
 
         @keyframes boxUltraGentle {
-            0% { transform: translate(0, 0); }
-            25% { transform: translate(-0.8px, -0.5px); }
-            50% { transform: translate(0.8px, 0.5px); }
-            75% { transform: translate(-0.5px, 0.8px); }
-            100% { transform: translate(0, 0); }
+            0% { transform: translateY(-2px); }
+            50% { transform: translateY(-4px); }
+            100% { transform: translateY(-2px); }
         }
 
         @keyframes floatGentle {
@@ -273,71 +447,153 @@
             50% { transform: translateY(-8px); }
         }
 
+        /* RESPONSIVE 3-COLUMN WAVY CARDS */
         .wavy-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: stretch;
-            gap: 16px;
+            display: grid;
+            grid-template-columns: 0.92fr 1.32fr 1.86fr;
+            gap: 18px;
             width: 100%;
+            align-items: stretch;
         }
 
         .box {
-            height: 520px; 
+            min-height: 430px;
             position: relative;
-            filter: drop-shadow(0 6px 14px var(--box-shadow-color));
-            flex-shrink: 0;
+            filter: drop-shadow(0 10px 22px var(--box-shadow-color));
             will-change: transform;
+            transition: transform 0.25s ease;
         }
 
         .box:hover {
-            animation: boxUltraGentle 0.4s infinite linear;
+            transform: translateY(-3px);
         }
 
-        .box-1 { width: 16%; }
-        .box-2 { width: 32%; }
-        .box-3 { width: 52%; }
-
         .wavy-svg {
-            width: 100%; height: 100%; display: block;
-            position: absolute; top: 0; left: 0; z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
         }
 
         .wavy-path {
-            fill: var(--card-bg); 
-            stroke: #91cbed; 
-            stroke-width: 4;
-            stroke-linejoin: round; 
+            fill: var(--card-bg);
+            fill-opacity: 0.88;
+            stroke: #91cbed;
+            stroke-width: 3.5;
+            stroke-linejoin: round;
             stroke-linecap: round;
-            transition: fill 0.4s ease;
+            transition: stroke 0.3s ease;
+        }
+
+        body.dark-mode .wavy-path {
+            stroke: rgba(56, 189, 248, 0.45);
         }
 
         .box-content {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 2; 
-            padding: 22px 18px; 
-            overflow: hidden;
-            color: var(--text-main); 
-            font-family: var(--font-main); 
-            font-size: 1rem; 
-            font-weight: 600; 
-            white-space: nowrap;
-            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative;
+            z-index: 2;
+            padding: 24px 22px 26px 22px;
+            height: 100%;
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-size: 1.06rem;
+            line-height: 1.52;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
             user-select: none;
         }
 
+        .box-header {
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            padding-bottom: 8px;
+            margin-bottom: 4px;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .box-list {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 7px;
+        }
+
+        .box-list p {
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .box-list p::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            top: 1px;
+            font-size: 0.65rem;
+            color: var(--primary-blue);
+            opacity: 0.65;
+        }
+
+        /* LITERARY BOOK WRAPPER */
         .book-wrapper {
-            max-width: 780px;
+            max-width: 820px;
             margin: 0 auto;
-            background: var(--card-bg);
-            padding: 60px 50px;
-            border-radius: 20px;
+            background: var(--book-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 52px 54px 60px 54px;
+            border-radius: 26px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            box-shadow: 0 20px 50px var(--box-shadow-color), inset 0 0 0 6px var(--subtle-border);
             transition: background-color 0.4s ease, border-color 0.4s ease;
         }
 
-        .essay-item { 
-            margin-bottom: 25px; 
+        .book-header {
+            text-align: center;
+            margin-bottom: 42px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--subtle-border);
+        }
+
+        .book-kicker {
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 6px;
+        }
+
+        .book-title {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            line-height: 1.15;
+        }
+
+        .book-sub {
+            font-family: var(--font-main);
+            font-size: 1.12rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .essay-item {
+            margin-bottom: 10px;
             opacity: 0;
             transform: translateY(20px);
             transition: opacity 0.6s ease-out, transform 0.6s ease-out;
@@ -348,35 +604,67 @@
             transform: translateY(0);
         }
 
+        .essay-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--primary-blue);
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
         .essay-text {
-            font-family: var(--font-main);
-            font-size: 1.3rem;
-            line-height: 1.75;
+            font-family: var(--font-essay);
+            font-size: var(--essay-size);
+            line-height: 1.92;
             color: var(--text-main);
             text-align: justify;
         }
 
         .essay-text::first-letter {
             font-family: var(--font-serif);
-            font-size: 2.1rem;
-            font-weight: bold;
+            font-size: 2.55rem;
+            font-weight: 700;
             color: var(--accent-green);
-            display: inline-block;
-            margin-right: 4px;
-            line-height: 1;
-            vertical-align: baseline;
+            float: left;
+            margin-right: 10px;
+            margin-top: 4px;
+            line-height: 0.85;
+        }
+
+        .term-chip {
+            display: inline;
+            font: inherit;
+            font-weight: 600;
+            color: var(--primary-blue);
+            background: var(--chip-bg);
+            border: none;
+            border-bottom: 1.5px dotted var(--primary-blue);
+            border-radius: 5px;
+            padding: 0 4px;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .term-chip:hover {
+            background: var(--primary-blue);
+            color: #ffffff;
         }
 
         .essay-divider {
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 40px auto;
-            width: 55%;
+            margin: 36px auto;
+            width: 58%;
             gap: 16px;
-            font-size: 1.45rem;
+            font-size: 1.3rem;
             color: var(--primary-blue);
-            opacity: 0.85;
+            opacity: 0.78;
             letter-spacing: 2px;
         }
 
@@ -388,36 +676,40 @@
             background: linear-gradient(to right, transparent, var(--border-color), transparent);
         }
 
+        /* SECRET LETTER BUTTON */
         .floating-letter-btn {
             position: fixed;
-            bottom: 30px;
-            left: 30px;
+            bottom: 26px;
+            left: 26px;
             z-index: 9990;
-            width: 72px;
-            height: 72px;
-            background: var(--card-bg);
+            width: 70px;
+            height: 70px;
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 2px solid var(--border-color);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-            animation: floatGentle 3s infinite ease-in-out;
+            box-shadow: 0 12px 30px var(--box-shadow-color);
+            animation: floatGentle 3.2s infinite ease-in-out;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .floating-letter-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+            transform: scale(1.09);
+            box-shadow: 0 16px 36px rgba(29, 83, 115, 0.22);
         }
 
-        .floating-letter-btn svg { width: 100%; height: 100%; display: block; }
+        .floating-letter-btn svg { width: 92%; height: 92%; display: block; }
 
         .letter-popup-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(4px);
+            background: rgba(9, 17, 32, 0.52);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             z-index: 10000;
             display: flex;
             align-items: center;
@@ -425,37 +717,60 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.3s ease;
+            padding: 16px;
         }
 
         .letter-popup-overlay.active { opacity: 1; pointer-events: auto; }
 
         .letter-modal {
             background: var(--letter-bg);
-            border: 2px dashed var(--border-color);
-            border-radius: 20px;
-            width: 90%;
-            max-width: 480px;
-            padding: 35px 25px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 26px;
+            width: 100%;
+            max-width: 470px;
+            padding: 34px 28px 30px 28px;
             text-align: center;
             position: relative;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            transform: scale(0.8) translateY(20px);
+            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.28);
+            transform: scale(0.88) translateY(18px);
             transition: transform 0.3s ease;
         }
 
         .letter-popup-overlay.active .letter-modal { transform: scale(1) translateY(0); }
 
+        .letter-art-frame {
+            width: 144px;
+            height: 112px;
+            margin: 0 auto 14px auto;
+            border-radius: 18px;
+            padding: 6px;
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 10px 24px var(--box-shadow-color);
+            overflow: hidden;
+        }
+
+        .letter-art-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 12px;
+            display: block;
+            transform: scale(1.22);
+        }
+
         .dict-modal {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            width: 95%;
-            max-width: 1200px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 1120px;
             max-height: 85vh;
-            padding: 30px;
+            padding: 28px;
             position: relative;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-            transform: scale(0.85) translateY(20px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9) translateY(18px);
             transition: transform 0.3s ease;
             display: flex;
             flex-direction: column;
@@ -466,93 +781,127 @@
 
         .close-modal-btn {
             position: absolute;
-            top: 15px; right: 20px;
-            background: transparent;
-            border: none;
-            font-size: 1.5rem;
+            top: 14px;
+            right: 16px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--chip-bg);
+            border: 1px solid var(--subtle-border);
+            font-size: 1.05rem;
             color: var(--text-muted);
-            line-height: 1;
-            z-index: 10;
-        }
-
-        .modal-icon-svg {
-            width: 120px;
-            height: 120px;
-            margin: 0 auto 10px auto;
-            display: block;
-        }
-
-        .modal-title {
-            font-size: 1.35rem;
-            color: var(--primary-blue);
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-
-        .modal-text {
-            background: rgba(255, 255, 255, 0.6);
-            border-radius: 12px;
-            padding: 20px;
-            font-size: 1.25rem;
-            color: var(--accent-green);
-            font-style: italic;
-            border: 1px solid var(--border-color);
-            margin-bottom: 20px;
-            min-height: 85px;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.3s ease;
+            z-index: 10;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .close-modal-btn:hover {
+            background: var(--primary-blue);
+            color: #ffffff;
+        }
+
+        .modal-title {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.7rem;
+            color: var(--primary-blue);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .modal-text {
+            background: var(--card-glass);
+            border-radius: 16px;
+            padding: 20px 22px;
+            font-family: var(--font-main);
+            font-size: 1.28rem;
+            line-height: 1.6;
+            color: var(--accent-green);
+            border: 1px dashed var(--border-color);
+            margin-bottom: 22px;
+            min-height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.25s ease;
         }
 
         .modal-draw-btn {
             background: linear-gradient(135deg, var(--primary-blue), var(--accent-green));
             color: #ffffff;
             border: none;
-            padding: 10px 24px;
-            font-family: var(--font-main);
-            font-size: 1.1rem;
-            border-radius: 25px;
-            box-shadow: 0 4px 12px rgba(41, 91, 63, 0.2);
-            transition: transform 0.2s ease;
+            padding: 11px 24px;
+            font-family: var(--font-ui);
+            font-size: 0.92rem;
+            font-weight: 600;
+            border-radius: 999px;
+            box-shadow: 0 8px 20px rgba(29, 83, 115, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            cursor: pointer;
         }
 
-        .modal-draw-btn:hover { transform: translateY(-2px); }
+        .modal-draw-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(29, 83, 115, 0.32);
+        }
 
         .modal-draw-btn svg {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             fill: currentColor;
         }
 
         .dict-header-title {
             text-align: center;
-            font-size: 1.8rem;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 2rem;
             color: var(--accent-green);
-            font-weight: bold;
-            margin-bottom: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .dict-header-sub {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
         }
 
         .dict-search-box {
             display: flex;
-            justify-content: flex-end;
-            margin-bottom: 20px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .dict-count-pill {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            background: var(--table-header-bg);
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--table-border);
         }
 
         .dict-search-input {
-            width: 300px;
+            width: 320px;
+            max-width: 100%;
             padding: 10px 16px;
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: var(--card-bg);
+            border-radius: 12px;
+            background: var(--card-glass);
             color: var(--text-main);
-            font-family: var(--font-main);
-            font-size: 1.05rem;
+            font-family: var(--font-ui);
+            font-size: 0.92rem;
             outline: none;
             transition: border-color 0.3s ease;
         }
@@ -562,37 +911,40 @@
         }
 
         .dict-table-container {
-            overflow-x: hidden;
+            overflow-x: auto;
             overflow-y: auto;
             flex-grow: 1;
             border: 1px solid var(--table-border);
-            border-radius: 10px;
+            border-radius: 14px;
         }
 
         .dict-table {
             width: 100%;
             border-collapse: collapse;
-            font-family: var(--font-main);
-            font-size: 1.05rem;
+            font-family: var(--font-ui);
+            font-size: 0.92rem;
             text-align: left;
-            white-space: nowrap;
         }
 
         .dict-table th {
             background-color: var(--table-header-bg);
             color: var(--accent-green);
             padding: 12px 16px;
-            font-weight: bold;
+            font-weight: 700;
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
             border-bottom: 2px solid var(--table-border);
             position: sticky;
             top: 0;
             z-index: 5;
+            white-space: nowrap;
         }
 
         .dict-table td {
             padding: 12px 16px;
             border-bottom: 1px solid var(--table-border);
             color: var(--text-main);
+            vertical-align: top;
         }
 
         .dict-table tbody tr:nth-child(even) {
@@ -603,22 +955,34 @@
             background-color: rgba(56, 189, 248, 0.08);
         }
 
+        .dict-kw-pill {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: var(--chip-bg);
+            border: 1px solid var(--chip-border);
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* STAR CLUSTER CLOCK */
         .star-cluster-wrapper {
-            position: fixed; 
-            top: 15px; 
-            right: 20px; 
-            width: 220px; 
-            height: 220px; 
-            z-index: 9999; 
+            position: fixed;
+            top: 8px;
+            right: 12px;
+            width: 152px;
+            height: 152px;
+            z-index: 9999;
             pointer-events: none;
         }
         .star-cluster-wrapper * { pointer-events: auto; }
 
         .custom-star {
-            position: absolute; 
+            position: absolute;
             z-index: 3;
             clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-            filter: drop-shadow(0 2px 4px rgba(220, 180, 40, 0.15));
+            filter: drop-shadow(0 2px 4px rgba(220, 180, 40, 0.18));
             transition: transform 0.2s ease;
         }
 
@@ -631,56 +995,86 @@
         .y-shade-5 { background: linear-gradient(135deg, #FFFDE7, #FFF9C4); }
 
         .big-star-main {
-            position: absolute; 
-            width: 170px; 
-            height: 170px; 
-            top: 25px; 
-            left: 25px; 
+            position: absolute;
+            width: 122px;
+            height: 122px;
+            top: 15px;
+            left: 15px;
             z-index: 1;
-            display: flex; 
-            align-items: center; 
+            display: flex;
+            align-items: center;
             justify-content: center;
             transition: transform 0.3s ease;
         }
-        
+
         .big-star-main:hover { animation: starUltraGentle 0.4s infinite linear; }
 
         .big-star-bg {
-            position: absolute; 
-            width: 100%; 
+            position: absolute;
+            width: 100%;
             height: 100%;
             background: linear-gradient(135deg, var(--letter-bg), var(--shone-yellow));
             clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-            filter: drop-shadow(0 4px 14px rgba(230, 180, 50, 0.2));
+            filter: drop-shadow(0 6px 16px rgba(230, 180, 50, 0.25));
         }
 
-        .star-clock-content { 
-            position: relative; 
-            z-index: 2; 
-            text-align: center; 
-            font-family: var(--font-main); 
-            margin-top: 4px; 
+        .star-clock-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            font-family: var(--font-main);
+            margin-top: 4px;
             user-select: none;
         }
-        .star-clock-time { 
-            font-size: 1.35rem; 
-            font-weight: 700; 
-            color: #1D5373; 
-            display: block; 
-            line-height: 1.1; 
+        .star-clock-time {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1D5373;
+            display: block;
+            line-height: 1.1;
         }
-        .star-clock-label { 
-            font-size: 1.05rem; 
+        .star-clock-label {
+            font-size: 0.84rem;
             font-weight: 600;
-            color: #295B3F; 
-            margin-top: 2px; 
+            color: #295B3F;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 1120px) {
+            .star-cluster-wrapper {
+                transform: scale(0.76);
+                transform-origin: top right;
+                top: 8px;
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 980px) {
+            .wavy-container {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .box {
+                min-height: auto;
+            }
         }
 
         @media (max-width: 768px) {
-            .book-wrapper { padding: 35px 25px; }
-            .top-controls { top: 10px; left: 10px; }
-            .control-btn { width: 42px; height: 42px; font-size: 1.1rem; }
-            .floating-letter-btn { bottom: 20px; left: 20px; width: 60px; height: 60px; }
+            body { padding: 0 12px; }
+            .container { padding: 78px 0 92px 0; }
+            .hero-media { height: 185px; }
+            .hero-body { padding: 4px 20px 22px 20px; margin-top: -40px; }
+            .hero-pills { justify-content: flex-start; }
+            .book-wrapper { padding: 32px 22px 40px 22px; border-radius: 20px; }
+            .top-controls { top: 12px; left: 12px; padding: 4px 6px; gap: 4px; }
+            .control-btn { width: 34px; height: 34px; font-size: 1rem; }
+            .star-cluster-wrapper {
+                transform: scale(0.56);
+                top: 4px;
+                right: 4px;
+            }
+            .floating-letter-btn { bottom: 16px; left: 16px; width: 58px; height: 58px; }
+            .dict-modal { padding: 20px 16px; }
             .dict-search-input { width: 100%; }
             .dict-search-box { justify-content: stretch; }
         }
@@ -688,26 +1082,30 @@
 </head>
 <body>
 
+    <div id="reading-progress" aria-hidden="true"></div>
     <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
     <div class="day-autumn-leaves" id="autumn-leaves"></div>
     <div class="night-sky-stars" id="night-stars"></div>
 
     <div class="top-controls">
         <button class="control-btn" id="theme-btn" title="Chuyển chế độ">🌙</button>
-        <button class="control-btn" id="dict-btn" title="Tra cứu">📖</button>
+        <button class="control-btn" id="dict-btn" title="Tra cứu thuật ngữ">📖</button>
         <button class="control-btn" id="music-btn" title="Bật/Tắt Nhạc">🍃</button>
+        <span class="control-divider" aria-hidden="true"></span>
+        <button class="control-btn font-btn" id="font-dec-btn" title="Thu nhỏ cỡ chữ">A-</button>
+        <button class="control-btn font-btn" id="font-inc-btn" title="Phóng to cỡ chữ">A+</button>
     </div>
 
     <audio id="bg-music" loop crossorigin="anonymous" preload="auto" src="https://stream.zeno.fm/f3wvbbqmdg8uv"></audio>
 
     <div class="star-cluster-wrapper">
-        <div class="custom-star y-shade-2" style="width:34px; height:34px; top:12px; left:18px;"></div>
-        <div class="custom-star y-shade-1" style="width:18px; height:18px; top:18px; right:48px;"></div>
-        <div class="custom-star y-shade-3" style="width:13px; height:13px; top:88px; right:20px;"></div>
-        <div class="custom-star y-shade-5" style="width:15px; height:15px; top:116px; right:26px;"></div>
-        <div class="custom-star y-shade-4" style="width:16px; height:16px; bottom:24px; left:102px;"></div>
-        <div class="custom-star y-shade-2" style="width:13px; height:13px; bottom:10px; left:84px;"></div>
-        <div class="custom-star y-shade-1" style="width:13px; height:13px; bottom:10px; left:122px;"></div>
+        <div class="custom-star y-shade-2" style="width:24px; height:24px; top:8px; left:12px;"></div>
+        <div class="custom-star y-shade-1" style="width:13px; height:13px; top:12px; right:34px;"></div>
+        <div class="custom-star y-shade-3" style="width:10px; height:10px; top:60px; right:12px;"></div>
+        <div class="custom-star y-shade-5" style="width:11px; height:11px; top:82px; right:18px;"></div>
+        <div class="custom-star y-shade-4" style="width:12px; height:12px; bottom:16px; left:70px;"></div>
+        <div class="custom-star y-shade-2" style="width:10px; height:10px; bottom:6px; left:58px;"></div>
+        <div class="custom-star y-shade-1" style="width:10px; height:10px; bottom:6px; left:86px;"></div>
 
         <div class="big-star-main">
             <div class="big-star-bg"></div>
@@ -719,21 +1117,51 @@
     </div>
 
     <div class="container">
+        <header class="hero-card">
+            <div class="hero-media">
+                <img src="./assets/hero-autumn.png" alt="Cửa sổ mùa thu dịu nhẹ">
+                <div class="hero-scrim"></div>
+            </div>
+            <div class="hero-body">
+                <div>
+                    <div class="hero-eyebrow">🍂 Nhật ký mùa thu · Tản văn &amp; Thần kinh học</div>
+                    <h1 class="hero-title">Thanh Hiền</h1>
+                    <p class="hero-subtitle">Góc nhỏ gom nhặt những mảnh cảm xúc bay bổng và nhịp thở của não bộ.</p>
+                </div>
+                <div class="hero-pills">
+                    <span class="hero-pill">Miền Trung</span>
+                    <span class="hero-pill">Xanh lam lá</span>
+                    <span class="hero-pill">INFP</span>
+                    <span class="hero-pill">Yêu mùa thu</span>
+                    <span class="hero-pill">Nhỏ mơ blouse</span>
+                </div>
+            </div>
+        </header>
+
         <section id="tan-van-ngan">
             <div class="wavy-container">
                 <div class="box box-1">
                     <div class="box-content">
-                        <p>Thanh Hiền.</p><p>Miền Trung.</p><p>Nhóc lớp 8.</p><p>Xanh lam lá.</p><p>Mỳ tôm dứa.</p><p>Đọc truyện.</p><p>Có thể INFP.</p><p>Yêu mùa thu.</p><p>Nhỏ mơ blouse.</p><p>Viết tản văn.</p>
+                        <div class="box-header"><span>01 · Phác họa</span><span>🌿</span></div>
+                        <div class="box-list">
+                            <p>Thanh Hiền.</p><p>Miền Trung.</p><p>Nhóc lớp 8.</p><p>Xanh lam lá.</p><p>Mỳ tôm dứa.</p><p>Đọc truyện.</p><p>Có thể INFP.</p><p>Yêu mùa thu.</p><p>Nhỏ mơ blouse.</p><p>Viết tản văn.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="box box-2">
                     <div class="box-content">
-                        <p>Trung thành với những giá trị của bản thân.</p><p>Tản văn phong cách bay bổng (kén người).</p><p>Cố chấp vì những điều mình thích.</p><p>Nhạy cảm, dễ nản lòng và suy diễn.</p><p>Luôn ngại xung đột và va chạm.</p><p>Đôi khi để tâm hồn xa rời thực tế.</p><p>Đang nỗ lực để vượt qua nỗi sợ.</p><p>Thích lắng nghe hơn là nói chuyện.</p><p>Tôn trọng sự khác biệt góc nhìn.</p><p>Thường nghĩ nhiều hơn những gì nói ra.</p>
+                        <div class="box-header"><span>02 · Nội tâm</span><span>🌊</span></div>
+                        <div class="box-list">
+                            <p>Trung thành với những giá trị của bản thân.</p><p>Tản văn phong cách bay bổng (kén người).</p><p>Cố chấp vì những điều mình thích.</p><p>Nhạy cảm, dễ nản lòng và suy diễn.</p><p>Luôn ngại xung đột và va chạm.</p><p>Đôi khi để tâm hồn xa rời thực tế.</p><p>Đang nỗ lực để vượt qua nỗi sợ.</p><p>Thích lắng nghe hơn là nói chuyện.</p><p>Tôn trọng sự khác biệt góc nhìn.</p><p>Thường nghĩ nhiều hơn những gì nói ra.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="box box-3">
                     <div class="box-content">
-                        <p>Trân trọng những ước mơ thơ ấu vì đó là mảnh ghép tạo nên mình hôm nay.</p><p>Chấp nhận những ngày nhịp sinh học đảo lộn hay giấc ngủ chập chờn.</p><p>Không dùng sự hiểu biết của mình để áp đặt hay khắt khe với ai.</p><p>Mỗi giai đoạn cuộc đời lại mở ra một tầng nhận thức mới.</p><p>Học cách ngồi lại quan sát cảm xúc tiêu cực thay vì né tránh hay chối bỏ.</p><p>Ngưỡng mộ tài năng của người khác và lấy làm động lực.</p><p>Đa chiều tính cách đôi khi thích một mình, thi thoảng mong được ai đó hiểu sâu.</p><p>Ở mỗi thời điểm đều đã đưa ra lựa chọn tốt nhất có thể với góc nhìn khi đó.</p><p>Giữ năng lượng cho mình và chăm sóc thế giới nội tâm.</p><p>Cùng mục tiêu thì kết nối, ngược góc nhìn thì chủ động giữ khoảng cách.</p>
+                        <div class="box-header"><span>03 · Góc nhìn</span><span>✨</span></div>
+                        <div class="box-list">
+                            <p>Trân trọng những ước mơ thơ ấu vì đó là mảnh ghép tạo nên mình hôm nay.</p><p>Chấp nhận những ngày nhịp sinh học đảo lộn hay giấc ngủ chập chờn.</p><p>Không dùng sự hiểu biết của mình để áp đặt hay khắt khe với ai.</p><p>Mỗi giai đoạn cuộc đời lại mở ra một tầng nhận thức mới.</p><p>Học cách ngồi lại quan sát cảm xúc tiêu cực thay vì né tránh hay chối bỏ.</p><p>Ngưỡng mộ tài năng của người khác và lấy làm động lực.</p><p>Đa chiều tính cách đôi khi thích một mình, thi thoảng mong được ai đó hiểu sâu.</p><p>Ở mỗi thời điểm đều đã đưa ra lựa chọn tốt nhất có thể với góc nhìn khi đó.</p><p>Giữ năng lượng cho mình và chăm sóc thế giới nội tâm.</p><p>Cùng mục tiêu thì kết nối, ngược góc nhìn thì chủ động giữ khoảng cách.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -741,59 +1169,65 @@
 
         <section id="kho-tan-van">
             <div class="book-wrapper">
+                <div class="book-header">
+                    <div class="book-kicker">Trang viết chữa lành</div>
+                    <h2 class="book-title">Kho Tản Văn</h2>
+                    <p class="book-sub">Nhấp vào các thuật ngữ màu xanh trong bài để tra cứu nhanh ý nghĩa chuyên ngành</p>
+                </div>
+
                 <article class="essay-item">
+                    <div class="essay-meta">Mảnh ghép 01 · Ngưỡng mộ &amp; Thăng hoa</div>
                     <p class="essay-text">
                         Sự ngưỡng mộ thuần khiết khởi phát từ quá trình định giá phần thưởng tại thể vân, nơi dòng chảy dopamine bùng phát khi ghi nhận một năng lực vượt trội, kích hoạt cảm xúc thăng hoa và thôi thúc hành vi tích cực. Đồng thời, hệ thống tế bào thần kinh phản chiếu tại PMC và SPL tiến hành mô phỏng nội tại các thao tác của hình mẫu, thiết lập nền tảng sinh học thần kinh cho cơ chế tiếp nhận gián tiếp. Toàn bộ tiến trình này chịu sự điều hòa cao cấp từ dlPFC và ACC, giúp chuyển hóa các kích thích cảm xúc ban đầu thành chiến lược tự hoàn thiện bản thân. Trạng thái trên đạt hiệu quả tối ưu khi trục HPA cùng hạch hạnh nhân bị chế ngự, làm triệt tiêu các tín hiệu đe dọa sinh học hay phản ứng từ dACC trước áp lực so sánh, tạo điều kiện cho mạch nhận thức tiếp nhận đối tượng một cách toàn diện và thuần khiết nhất.
                     </p>
                 </article>
                 <div class="essay-divider">⋆ 𓇼 ⭒</div>
                 <article class="essay-item">
+                    <div class="essay-meta">Mảnh ghép 02 · Tiếng nói của hệ thần kinh</div>
                     <p class="essay-text">
-                        
-Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần kinh trung ương, nơi những biến động phức tạp của các chất dẫn truyền thần kinh chi phối sâu sắc tư duy lẫn hành vi con người. Vượt lên trên những quy chuẩn chẩn đoán khô khan, mỗi sự rối loạn hay tổn thương tâm lý thực chất đều là tiếng kêu cứu của một hệ sinh học đang chơi vơi trước áp lực sinh tồn. Bên cạnh nền tảng sinh học, các trạng thái này còn chịu sự nhào nặn mạnh mẽ từ vết hằn môi trường và trải nghiệm xã hội. Điều đó đòi hỏi sự đồng hành chuyên môn thông qua việc kết hợp tinh tế giữa liệu pháp tâm lý, sự nâng đỡ cộng đồng và các hoạt chất chuyên biệt, nhằm xoa dịu những đứt gãy và tái thiết lập sự cân bằng mong manh cho bộ não.
-
+                        Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần kinh trung ương, nơi những biến động phức tạp của các chất dẫn truyền thần kinh chi phối sâu sắc tư duy lẫn hành vi con người. Vượt lên trên những quy chuẩn chẩn đoán khô khan, mỗi sự rối loạn hay tổn thương tâm lý thực chất đều là tiếng kêu cứu của một hệ sinh học đang chơi vơi trước áp lực sinh tồn. Bên cạnh nền tảng sinh học, các trạng thái này còn chịu sự nhào nặn mạnh mẽ từ vết hằn môi trường và trải nghiệm xã hội. Điều đó đòi hỏi sự đồng hành chuyên môn thông qua việc kết hợp tinh tế giữa liệu pháp tâm lý, sự nâng đỡ cộng đồng và các hoạt chất chuyên biệt, nhằm xoa dịu những đứt gãy và tái thiết lập sự cân bằng mong manh cho bộ não.
                     </p>
                 </article>
                 <div class="essay-divider">⋆ 𓇼 ⭒</div>
                 <article class="essay-item">
+                    <div class="essay-meta">Mảnh ghép 03 · Hơi thở chậm &amp; Trắc ẩn</div>
                     <p class="essay-text">
                         Neurochemistry điều tiết trực tiếp hành vi thấu cảm lành mạnh hay kiệt quệ tâm lý của con người. Khi thiếu sự kiểm soát từ dlPFC trong cơn bão căng thẳng mãn tính, việc tiếp nhận nỗi đau xã hội sẽ kích hoạt quá mức trục HPA, giải phóng liên tục cortisol và adrenaline vào hệ tuần hoàn, dần dẫn đến sự mất cân bằng và suy giảm các chất dẫn truyền thần kinh monoamine. Ở khoảnh khắc kiệt quệ ấy, khi dlPFC gần như ngắt kết nối, bước đệm đầu tiên để tự cứu lấy mình không phải là sự gượng ép hướng thiện, mà là hơi thở chậm và sự chấp nhận hiện tại để hạ nhiệt hệ thần kinh. Khi tâm trí dịu lại, sự chuyển dịch sang lòng trắc ẩn mới đánh thức oxytocin, ức chế hạch hạnh nhân và điều hòa lại nồng độ cortisol để bảo vệ cân bằng nội môi. Cơ chế này tái tạo năng lượng nội tài, đồng thời lan tỏa tín hiệu an toàn để xoa dịu.
                     </p>
                 </article>
                 <div class="essay-divider">⋆ 𓇼 ⭒</div>
                 <article class="essay-item">
+                    <div class="essay-meta">Mảnh ghép 04 · Nhịp điệu giấc mơ</div>
                     <p class="essay-text">
                         Adenosine tích tụ tạo ra cảm giác buồn ngủ, GABA dịu dàng ôm lấy bộ não trong giấc ngủ NREM để phục hồi cơ thể, phối hợp nhịp nhàng cùng acetylcholine để kiến tạo nên những chu kỳ giấc ngủ trọn vẹn, bao gồm cả giai đoạn REM sinh ra những giấc mơ. Thế nhưng khi các dược chất hoặc tác nhân kích thích ngoại sinh can thiệp thô bạo vào hệ thống ấy, chu kỳ tự nhiên lập tức bị bóp méo. Các thuốc ức chế thần kinh trung ương giúp người bệnh chìm vào giấc ngủ nhanh chóng, nhưng lại đánh đổi bằng việc làm gián đoạn cấu trúc tự nhiên của REM. Khi thuốc tan, hệ thống kích hoạt cơ chế bù trừ đẩy hoạt động thần kinh phóng thích đột ngột và làm rối loạn nhịp điệu sinh học vốn có của giấc mơ.
-
-
                     </p>
                 </article>
                 <div class="essay-divider">⋆ 𓇼 ⭒</div>
                 <article class="essay-item">
+                    <div class="essay-meta">Mảnh ghép 05 · Cân bằng nội môi</div>
                     <p class="essay-text">
                         Phản ứng căng thẳng quá mức khiến hệ thần kinh giao cảm lập tức kích hoạt trục tuyến thượng thận, duy trì sự giải phóng liên tục cortisol và adrenaline để giữ cơ thể trong trạng thái ứng phó. Phục hồi cân bằng nội môi diễn ra khi hệ thần kinh phó giao cảm can thiệp thông qua chất dẫn truyền acetylcholine, làm giảm nhịp tim và giãn trương lực cơ. Quá trình giải tỏa áp lực này đi kèm với hoạt động của vùng dưới đồi trong việc tổng hợp oxytocin, sau đó vận chuyển xuống thùy sau tuyến yên để phóng thích, phối hợp cùng hệ thống dopamine nhằm ổn định trạng thái tâm sinh lý. Phối hợp đồng thời, nồng độ serotonin ổn định tại các khe synapse đóng vai trò ức chế, kiểm soát phản ứng của hạch hạnh nhân và làm giảm các tín hiệu cảnh báo. Phức hệ điều hòa đồng bộ của hệ thần kinh và nội tiết này giúp cơ thể khôi phục trạng thái an toàn sinh lý, tạo nền tảng vững chắc cho quá trình tự phục hồi.
-
-
                     </p>
                 </article>
                 <div class="essay-divider">⋆ 𓇼 ⭒</div>
                 <article class="essay-item">
+                    <div class="essay-meta">Mảnh ghép 06 · Thời gian bán thải</div>
                     <p class="essay-text">
                         Sự đồng hành ngắn ngủi giống như một liều thuốc có dược tính mạnh nhưng thời gian bán thải cực kỳ ngắn, chỉ đủ để tạo ra một kích thích ban đầu trước khi nồng độ hoạt chất trong máu tụt xuống ngưỡng không còn tác dụng. Thay vì cố gắng kéo dài thời gian tác dụng bằng cách lạm dụng liều lượng dẫn đến hiện tượng nhờn thuốc hoặc các tác dụng phụ không mong muốn, cơ thể tự động chuyển hóa và đào thải liên kết đó ra khỏi hệ thống để duy trì trạng thái cân bằng nội môi. Việc đứt gãy nhanh chóng này không phải là một sự trừng phạt sinh học, mà là cơ chế bảo vệ receptor của bộ não trước nguy cơ quá tải, giúp ta nhanh chóng trở về trạng thái ổn định và sẵn sàng tiếp nhận những hoạt chất tương thích khác trong tương lai.
                     </p>
                 </article>
                 <div class="essay-divider">⋆ 𓇼 ⭒</div>
                 <article class="essay-item">
+                    <div class="essay-meta">Mảnh ghép 07 · Tái tạo tế bào</div>
                     <p class="essay-text">
                         Enzyme và các chuỗi phản ứng sinh hóa diễn ra thuận lợi hơn khi hệ thần kinh phó giao cảm chiếm ưu thế nhờ trạng thái tâm lý cân bằng, tạo môi trường tối ưu để ty thể phục hồi và duy trì năng lượng sống. Sự ổn định của các tín hiệu thần kinh và nội tiết đóng vai trò điều hòa nội bào, hỗ trợ quá trình tự thực nhằm loại bỏ các đại phân tử hư hỏng và trung hòa gốc tự do. Ngược lại, trạng thái căng thẳng tâm lý mãn tính đẩy hệ thống sinh lý vào chế độ ứng phó khẩn cấp, kích hoạt quá trình giải phóng ồ ạt catecholamine và glucocorticoid vào tuần hoàn máu. Ở cấp độ tế bào, sự dư thừa này làm suy giảm chức năng ty thể, gia tăng nồng độ gốc tự do và gây tổn thương tế bào. Hệ quả là cơ thể rơi vào trạng thái viêm mạn tính cấp độ thấp, tổn thương hàng rào sinh học và thúc đẩy quá trình lão hóa sớm.
                     </p>
                 </article>
                 <div class="essay-divider">⋆ 𓇼 ⭒</div>
                 <article class="essay-item">
+                    <div class="essay-meta">Mảnh ghép 08 · Tọa độ góc nhìn</div>
                     <p class="essay-text">
-                       Soi chiếu qua vô vàn lăng kính của góc nhìn và hệ quy chiếu, nếu ta đứng dưới chân kim tự tháp mà nhìn ngang, trước mắt chỉ là một tam giác sắc nhọn. Thế nhưng khi nhìn từ trên xuống, nó lại hóa thành một hình vuông vững chãi. Góc nhìn chưa bao giờ nằm cố định ở một bề mặt, bởi nó thay đổi hình hài hoàn toàn tùy thuộc vào tọa độ ta đặt mình để quan sát. Chẳng có một bàn cân nào đủ sức đong đếm tổn thương trên đời này. Đối với hệ thần kinh của một cá nhân, nỗi đau lớn nhất họ từng trải qua luôn chiếm trọn vẹn dung lượng chịu đựng, bằng toàn bộ giới hạn và biên độ sinh tồn của chính họ tại thời điểm đó.
-
-
+                        Soi chiếu qua vô vàn lăng kính của góc nhìn và hệ quy chiếu, nếu ta đứng dưới chân kim tự tháp mà nhìn ngang, trước mắt chỉ là một tam giác sắc nhọn. Thế nhưng khi nhìn từ trên xuống, nó lại hóa thành một hình vuông vững chãi. Góc nhìn chưa bao giờ nằm cố định ở một bề mặt, bởi nó thay đổi hình hài hoàn toàn tùy thuộc vào tọa độ ta đặt mình để quan sát. Chẳng có một bàn cân nào đủ sức đong đếm tổn thương trên đời này. Đối với hệ thần kinh của một cá nhân, nỗi đau lớn nhất họ từng trải qua luôn chiếm trọn vẹn dung lượng chịu đựng, bằng toàn bộ giới hạn và biên độ sinh tồn của chính họ tại thời điểm đó.
                     </p>
                 </article>
             </div>
@@ -817,23 +1251,10 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
 
     <div class="letter-popup-overlay" id="letter-modal-overlay">
         <div class="letter-modal">
-            <button class="close-modal-btn" onclick="closeLetterPopup()">✕</button>
-            <svg class="modal-icon-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <clipPath id="env-clip-popup">
-                    <rect x="15" y="38" width="70" height="48" rx="6" />
-                </clipPath>
-                <rect x="30" y="10" width="40" height="50" rx="3" fill="#FFFDF9" stroke="#2C2C2C" stroke-width="1.8"/>
-                <line x1="38" y1="20" x2="62" y2="20" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="38" y1="27" x2="62" y2="27" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
-                <line x1="38" y1="34" x2="54" y2="34" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
-                <rect x="15" y="38" width="70" height="48" rx="6" fill="#78C6E7" stroke="#2C2C2C" stroke-width="2" stroke-linejoin="round"/>
-                <g clip-path="url(#env-clip-popup)">
-                    <path d="M 15 38 L 50 59 L 85 38" stroke="#2C2C2C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <path d="M 15 86 L 47 62" stroke="#2C2C2C" stroke-width="1.8" stroke-linecap="round"/>
-                    <path d="M 85 86 L 53 62" stroke="#2C2C2C" stroke-width="1.8" stroke-linecap="round"/>
-                </g>
-                <polygon class="envelope-star" points="50,51 52.2,56 58,56.8 53.8,60.8 54.8,66.5 50,63.8 45.2,66.5 46.2,60.8 42,56.8 47.8,56" fill="#FFEE58" stroke="#F57F17" stroke-width="0.8"/>
-            </svg>
+            <button class="close-modal-btn" onclick="closeLetterPopup()" aria-label="Đóng">✕</button>
+            <div class="letter-art-frame">
+                <img src="./assets/star-letter.png" alt="Bức thư ngôi sao mùa thu">
+            </div>
             <div class="modal-title">Ngôi sao nhỏ gửi cậu.</div>
             <div class="modal-text" id="modal-fortune-text">
                 Bấm nút bên dưới để nhận một gợi ý nhỏ cho ngày mai nhé.
@@ -842,25 +1263,28 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
                 <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 2C11.45 2 11 2.45 11 3V5C11 5.55 11.45 6 12 6C12.55 6 13 5.55 13 5V3C13 2.45 12.55 2 12 2ZM18.36 4.64C17.97 4.25 17.34 4.25 16.95 4.64L15.54 6.05C15.15 6.44 15.15 7.07 15.54 7.46C15.93 7.85 16.56 7.85 16.95 7.46L18.36 6.05C18.75 5.66 18.75 5.03 18.36 4.64ZM21 11H19C18.45 11 18 11.45 18 12C18 12.55 18.45 13 19 13H21C21.55 13 22 12.55 22 12C22 11.45 21.55 11 21 11ZM12 8C9.79 8 8 9.79 8 12C8 13.84 9.25 15.39 11 15.84V19C11 19.55 11.45 20 12 20C12.55 20 13 19.55 13 19V15.84C14.75 15.39 16 13.84 16 12C16 9.79 14.21 8 12 8ZM12 14C10.9 14 10 13.1 10 12C10 10.9 10.9 10 12 10C13.1 10 14 10.9 14 12C14 13.1 13.1 14 12 14ZM5.64 4.64C5.25 4.25 4.62 4.25 4.23 4.64C3.84 5.03 3.84 5.66 4.23 6.05L5.64 7.46C6.03 7.85 6.66 7.85 7.05 7.46C7.44 7.07 7.44 6.44 7.05 6.05L5.64 4.64ZM3 11H5C5.55 11 6 11.45 6 12C6 12.55 5.55 13 5 13H3C2.45 13 2 12.55 2 12C2 11.45 2.45 11 3 11Z"/>
                 </svg>
+                <span>Rút lời nhắn mới</span>
             </button>
         </div>
     </div>
 
     <div class="letter-popup-overlay" id="dict-modal-overlay">
         <div class="dict-modal">
-            <button class="close-modal-btn" onclick="closeDictPopup()">✕</button>
-            <div class="dict-header-title">Tra cứu</div>
+            <button class="close-modal-btn" onclick="closeDictPopup()" aria-label="Đóng">✕</button>
+            <div class="dict-header-title">Từ Điển Tản Văn</div>
+            <div class="dict-header-sub">Giải mã các thuật ngữ khoa học thần kinh xuất hiện trong bài viết</div>
             <div class="dict-search-box">
+                <span class="dict-count-pill" id="dict-count-pill">22 / 22 thuật ngữ</span>
                 <input type="text" class="dict-search-input" id="dict-search-input" placeholder="Nhập từ khóa cần tra cứu..." onkeyup="filterDictTable()">
             </div>
             <div class="dict-table-container">
                 <table class="dict-table" id="dict-table">
                     <thead>
                         <tr>
-                            <th style="width: 8%;">STT</th>
-                            <th style="width: 22%;">TỪ KHÓA</th>
-                            <th style="width: 30%;">TÊN ĐẦY ĐỦ</th>
-                            <th style="width: 40%;">Ý NGHĨA CHUYÊN NGÀNH</th>
+                            <th style="width: 7%;">STT</th>
+                            <th style="width: 21%;">TỪ KHÓA</th>
+                            <th style="width: 28%;">TÊN ĐẦY ĐỦ</th>
+                            <th style="width: 44%;">Ý NGHĨA CHUYÊN NGÀNH</th>
                         </tr>
                     </thead>
                     <tbody id="dict-table-body">
@@ -872,40 +1296,43 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
 
     <script>
         const dictData = [
- { stt: 1, keyword: "PMC", origin: "Premotor Cortex", meaning: "Vùng vận động tiền vận động (lập kế hoạch vận động)." },
-{ stt: 2, keyword: "SPL", origin: "Superior Parietal Lobule", meaning: "Thùy đỉnh trên (tích hợp giác quan, không gian)." },
-{ stt: 3, keyword: "ACC", origin: "Anterior Cingulate Cortex", meaning: "Vùng vỏ não vành trước (điều hòa cảm xúc, nhận thức)." },
-{ stt: 4, keyword: "HPA", origin: "Hypothalamic-Pituitary-Adrenal axis", meaning: "Trục hạ đồi - tuyến yên - tuyến thượng thận (trục điều hòa stress)." },
-{ stt: 5, keyword: "GABA", origin: "Gamma-Aminobutyric Acid", meaning: "Chất ức chế thần kinh chính, giúp não bộ dịu lại." },
-{ stt: 6, keyword: "NREM", origin: "Non-Rapid Eye Movement", meaning: "Giấc ngủ không chuyển động mắt nhanh (ngủ sâu phục hồi)." },
-{ stt: 7, keyword: "REM", origin: "Rapid Eye Movement", meaning: "Giấc ngủ chuyển động mắt nhanh (giai đoạn sinh ra giấc mơ)." },
-{ stt: 8, keyword: "dACC", origin: "Dorsal Anterior Cingulate Cortex", meaning: "Vùng vỏ não vành trước lưng (xử lý xung đột, nỗi đau xã hội)." },
-{ stt: 9, keyword: "dlPFC", origin: "Dorsolateral Prefrontal Cortex", meaning: "Vùng vỏ não trước trán bên lưng (trung tâm điều hành lý trí)." },
-{ stt: 10, keyword: "dopamine", origin: "Dopamine", meaning: "Chất dẫn truyền thần kinh chi phối phần thưởng, động lực và cảm xúc thăng hoa." },
-{ stt: 11, keyword: "Neurochemistry", origin: "Neurochemistry", meaning: "Hóa học thần kinh." },
-{ stt: 12, keyword: "cortisol", origin: "Cortisol", meaning: "Hormone stress do tuyến thượng thận tiết ra." },
-{ stt: 13, keyword: "adrenaline", origin: "Adrenaline (Epinephrine)", meaning: "Hormone kích hoạt phản ứng \"chiến hay chạy\"." },
-{ stt: 14, keyword: "monoamine", origin: "Monoamine", meaning: "Nhóm chất dẫn truyền thần kinh điều hòa tâm trạng." },
-{ stt: 15, keyword: "oxytocin", origin: "Oxytocin", meaning: "Hormone gắn kết tình cảm, niềm tin và sự xoa dịu." },
-{ stt: 16, keyword: "Adenosine", origin: "Adenosine", meaning: "Phân tử sinh học tích tụ tạo cảm giác buồn ngủ." },
-{ stt: 17, keyword: "acetylcholine", origin: "Acetylcholine", meaning: "Chất dẫn truyền thần kinh tham gia điều hòa chu kỳ giấc ngủ, nhịp tim và giãn trương lực cơ." },
-{ stt: 18, keyword: "serotonin", origin: "Serotonin", meaning: "Chất dẫn truyền thần kinh giữ ổn định tâm trạng, bình yên." },
-{ stt: 19, keyword: "synapse", origin: "Synapse", meaning: "Khe synapse (nơi truyền tín hiệu giữa các neuron)." },
-{ stt: 20, keyword: "Enzyme", origin: "Enzyme", meaning: "Chất xúc tác sinh học trong các phản ứng hóa học." },
-{ stt: 21, keyword: "catecholamine", origin: "Catecholamine", meaning: "Nhóm chất dẫn truyền thần kinh ứng phó stress cấp tính." },
-{ stt: 22, keyword: "glucocorticoid", origin: "Glucocorticoid", meaning: "Nhóm hormone steroid tham gia chuyển hóa và chống stress." }
-
+            { stt: 1, keyword: "PMC", origin: "Premotor Cortex", meaning: "Vùng vận động tiền vận động (lập kế hoạch vận động)." },
+            { stt: 2, keyword: "SPL", origin: "Superior Parietal Lobule", meaning: "Thùy đỉnh trên (tích hợp giác quan, không gian)." },
+            { stt: 3, keyword: "ACC", origin: "Anterior Cingulate Cortex", meaning: "Vùng vỏ não vành trước (điều hòa cảm xúc, nhận thức)." },
+            { stt: 4, keyword: "HPA", origin: "Hypothalamic-Pituitary-Adrenal axis", meaning: "Trục hạ đồi - tuyến yên - tuyến thượng thận (trục điều hòa stress)." },
+            { stt: 5, keyword: "GABA", origin: "Gamma-Aminobutyric Acid", meaning: "Chất ức chế thần kinh chính, giúp não bộ dịu lại." },
+            { stt: 6, keyword: "NREM", origin: "Non-Rapid Eye Movement", meaning: "Giấc ngủ không chuyển động mắt nhanh (ngủ sâu phục hồi)." },
+            { stt: 7, keyword: "REM", origin: "Rapid Eye Movement", meaning: "Giấc ngủ chuyển động mắt nhanh (giai đoạn sinh ra giấc mơ)." },
+            { stt: 8, keyword: "dACC", origin: "Dorsal Anterior Cingulate Cortex", meaning: "Vùng vỏ não vành trước lưng (xử lý xung đột, nỗi đau xã hội)." },
+            { stt: 9, keyword: "dlPFC", origin: "Dorsolateral Prefrontal Cortex", meaning: "Vùng vỏ não trước trán bên lưng (trung tâm điều hành lý trí)." },
+            { stt: 10, keyword: "dopamine", origin: "Dopamine", meaning: "Chất dẫn truyền thần kinh chi phối phần thưởng, động lực và cảm xúc thăng hoa." },
+            { stt: 11, keyword: "Neurochemistry", origin: "Neurochemistry", meaning: "Hóa học thần kinh." },
+            { stt: 12, keyword: "cortisol", origin: "Cortisol", meaning: "Hormone stress do tuyến thượng thận tiết ra." },
+            { stt: 13, keyword: "adrenaline", origin: "Adrenaline (Epinephrine)", meaning: "Hormone kích hoạt phản ứng \"chiến hay chạy\"." },
+            { stt: 14, keyword: "monoamine", origin: "Monoamine", meaning: "Nhóm chất dẫn truyền thần kinh điều hòa tâm trạng." },
+            { stt: 15, keyword: "oxytocin", origin: "Oxytocin", meaning: "Hormone gắn kết tình cảm, niềm tin và sự xoa dịu." },
+            { stt: 16, keyword: "Adenosine", origin: "Adenosine", meaning: "Phân tử sinh học tích tụ tạo cảm giác buồn ngủ." },
+            { stt: 17, keyword: "acetylcholine", origin: "Acetylcholine", meaning: "Chất dẫn truyền thần kinh tham gia điều hòa chu kỳ giấc ngủ, nhịp tim và giãn trương lực cơ." },
+            { stt: 18, keyword: "serotonin", origin: "Serotonin", meaning: "Chất dẫn truyền thần kinh giữ ổn định tâm trạng, bình yên." },
+            { stt: 19, keyword: "synapse", origin: "Synapse", meaning: "Khe synapse (nơi truyền tín hiệu giữa các neuron)." },
+            { stt: 20, keyword: "Enzyme", origin: "Enzyme", meaning: "Chất xúc tác sinh học trong các phản ứng hóa học." },
+            { stt: 21, keyword: "catecholamine", origin: "Catecholamine", meaning: "Nhóm chất dẫn truyền thần kinh ứng phó stress cấp tính." },
+            { stt: 22, keyword: "glucocorticoid", origin: "Glucocorticoid", meaning: "Nhóm hormone steroid tham gia chuyển hóa và chống stress." }
         ];
 
         function renderDictTable(data) {
             const tbody = document.getElementById('dict-table-body');
+            const countPill = document.getElementById('dict-count-pill');
+            if (countPill) {
+                countPill.textContent = `${data.length} / ${dictData.length} thuật ngữ`;
+            }
             tbody.innerHTML = '';
             data.forEach(item => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td style="font-weight: bold; text-align: center;">${item.stt}</td>
-                    <td style="font-weight: bold;">${item.keyword}</td>
-                    <td>${item.origin}</td>
+                    <td><span class="dict-kw-pill">${item.keyword}</span></td>
+                    <td style="font-weight: 500;">${item.origin}</td>
                     <td>${item.meaning}</td>
                 `;
                 tbody.appendChild(tr);
@@ -914,12 +1341,23 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
 
         function filterDictTable() {
             const query = document.getElementById('dict-search-input').value.toLowerCase();
-            const filtered = dictData.filter(item => 
-                item.keyword.toLowerCase().includes(query) || 
-                item.origin.toLowerCase().includes(query) || 
+            const filtered = dictData.filter(item =>
+                item.keyword.toLowerCase().includes(query) ||
+                item.origin.toLowerCase().includes(query) ||
                 item.meaning.toLowerCase().includes(query)
             );
             renderDictTable(filtered);
+        }
+
+        function openDictWithQuery(term = '') {
+            const input = document.getElementById('dict-search-input');
+            dictOverlay.classList.add('active');
+            input.value = term;
+            if (term) {
+                filterDictTable();
+            } else {
+                renderDictTable(dictData);
+            }
         }
 
         renderDictTable(dictData);
@@ -927,11 +1365,7 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
         const dictOverlay = document.getElementById('dict-modal-overlay');
         const dictBtn = document.getElementById('dict-btn');
 
-        dictBtn.addEventListener('click', () => {
-            dictOverlay.classList.add('active');
-            document.getElementById('dict-search-input').value = '';
-            renderDictTable(dictData);
-        });
+        dictBtn.addEventListener('click', () => openDictWithQuery(''));
 
         function closeDictPopup() {
             dictOverlay.classList.remove('active');
@@ -941,6 +1375,52 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
             if (e.target === dictOverlay) closeDictPopup();
         });
 
+        // Interactive neuroscience terms inside essays
+        (function linkifyEssayTerms() {
+            const keywords = [...dictData]
+                .map(d => d.keyword)
+                .sort((a, b) => b.length - a.length);
+            const escaped = keywords.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            const regex = new RegExp(`(?<![\\p{L}\\p{N}])(${escaped.join('|')})(?![\\p{L}\\p{N}])`, 'gu');
+
+            document.querySelectorAll('.essay-text').forEach(p => {
+                p.innerHTML = p.textContent.replace(regex, match => {
+                    return `<button type="button" class="term-chip" data-term="${match}" title="Tra cứu thuật ngữ ${match}">${match}</button>`;
+                });
+            });
+
+            document.getElementById('kho-tan-van').addEventListener('click', (e) => {
+                const chip = e.target.closest('.term-chip');
+                if (chip) {
+                    openDictWithQuery(chip.dataset.term || '');
+                }
+            });
+        })();
+
+        // Essay font size controls
+        let currentEssayScale = parseFloat(localStorage.getItem('thh_essay_size')) || 1.12;
+        function applyEssaySize(size) {
+            currentEssayScale = Math.min(1.4, Math.max(0.94, size));
+            document.documentElement.style.setProperty('--essay-size', `${currentEssayScale.toFixed(2)}rem`);
+            localStorage.setItem('thh_essay_size', currentEssayScale.toFixed(2));
+        }
+        applyEssaySize(currentEssayScale);
+
+        document.getElementById('font-dec-btn').addEventListener('click', () => applyEssaySize(currentEssayScale - 0.06));
+        document.getElementById('font-inc-btn').addEventListener('click', () => applyEssaySize(currentEssayScale + 0.06));
+
+        // Reading progress bar
+        const progressEl = document.getElementById('reading-progress');
+        function updateReadingProgress() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+            progressEl.style.width = `${pct}%`;
+        }
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+        updateReadingProgress();
+
+        // Canvas mouse sparkle trail (zero DOM churn)
         const sparkleColors = ['#FFEE58', '#38BDF8', '#FFF59D', '#34D399', '#FFA726'];
         const sparkleCanvas = document.getElementById('sparkle-canvas');
         const sparkleCtx = sparkleCanvas.getContext('2d');
@@ -1075,7 +1555,7 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
         themeBtn.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
             const isDark = document.body.classList.contains('dark-mode');
-            
+
             themeBtn.innerHTML = isDark ? '☀️' : '🌙';
             themeBtn.title = isDark ? 'Chế độ Ngày' : 'Chế độ Đêm';
         });
@@ -1117,12 +1597,12 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
         const leavesContainer = document.getElementById('autumn-leaves');
         const numLeaves = 140;
         const leafColors = [
-            { fill: '#E65100', vein: '#8D2400' }, 
-            { fill: '#F57C00', vein: '#9A3400' }, 
-            { fill: '#FF9800', vein: '#A04000' }, 
-            { fill: '#FB8C00', vein: '#B33900' }, 
-            { fill: '#D84315', vein: '#6D1B00' }, 
-            { fill: '#BF360C', vein: '#4E1000' }  
+            { fill: '#E65100', vein: '#8D2400' },
+            { fill: '#F57C00', vein: '#9A3400' },
+            { fill: '#FF9800', vein: '#A04000' },
+            { fill: '#FB8C00', vein: '#B33900' },
+            { fill: '#D84315', vein: '#6D1B00' },
+            { fill: '#BF360C', vein: '#4E1000' }
         ];
 
         const leafOutline = "M 50 68 L 54 75 L 61 74 L 56 67 L 69 71 L 74 63 L 64 56 L 76 53 L 95 44 L 81 38 L 76 30 L 61 31 L 67 19 L 58 19 L 50 5 L 42 19 L 33 19 L 39 31 L 24 30 L 19 38 L 5 44 L 24 53 L 36 56 L 26 63 L 31 71 L 44 67 L 39 75 Z";
@@ -1135,12 +1615,12 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
 
             const durationSec = Math.random() * 18 + 20;
             const delaySec = temporary ? 0 : -(Math.random() * durationSec);
-            
+
             wrapper.style.setProperty('--startX', `${Math.random() * 120 - 10}vw`);
             wrapper.style.setProperty('--duration', `${durationSec.toFixed(2)}s`);
             wrapper.style.setProperty('--delay', `${delaySec.toFixed(2)}s`);
             wrapper.style.setProperty('--drift', `${(Math.random() - 0.5) * 32}vw`);
-            
+
             const size = Math.random() * 22 + 24;
             wrapper.style.setProperty('--size', `${size}px`);
             wrapper.style.setProperty('--rotDuration', `${Math.random() * 8 + 6}s`);
@@ -1212,11 +1692,11 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
             const padding = amp + 3;
             const w = width - padding * 2; const h = height - padding * 2;
             let d = `M ${padding} ${padding} `;
-            let stepsX = Math.round(w / step); let stepW = w / stepsX;
+            let stepsX = Math.max(4, Math.round(w / step)); let stepW = w / stepsX;
             for (let i = 0; i < stepsX; i++) {
                 d += `Q ${padding + i * stepW + stepW / 2} ${padding + (i % 2 === 0 ? -amp : amp)}, ${padding + (i + 1) * stepW} ${padding} `;
             }
-            let stepsY = Math.round(h / step); let stepH = h / stepsY;
+            let stepsY = Math.max(4, Math.round(h / step)); let stepH = h / stepsY;
             for (let i = 0; i < stepsY; i++) {
                 d += `Q ${padding + w + (i % 2 === 0 ? amp : -amp)} ${padding + i * stepH + stepH / 2}, ${padding + w} ${padding + (i + 1) * stepH} `;
             }
@@ -1238,16 +1718,25 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
                 const svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
                 svgEl.setAttribute("class", "wavy-svg");
                 svgEl.setAttribute("viewBox", `0 0 ${w} ${h}`);
+                svgEl.setAttribute("preserveAspectRatio", "none");
                 svgEl.innerHTML = `<path class="wavy-path" d="${generateWavyPath(w, h, 14, 3)}" />`;
                 box.insertBefore(svgEl, box.firstChild);
             });
         }
         window.addEventListener('DOMContentLoaded', renderWavyBorders);
+        window.addEventListener('load', renderWavyBorders);
         let resizeWavyTimer;
         window.addEventListener('resize', () => {
             clearTimeout(resizeWavyTimer);
-            resizeWavyTimer = setTimeout(renderWavyBorders, 150);
+            resizeWavyTimer = setTimeout(renderWavyBorders, 120);
         });
+        if (window.ResizeObserver) {
+            const boxObserver = new ResizeObserver(() => {
+                clearTimeout(resizeWavyTimer);
+                resizeWavyTimer = setTimeout(renderWavyBorders, 80);
+            });
+            document.querySelectorAll('.box').forEach(box => boxObserver.observe(box));
+        }
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -1255,7 +1744,7 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
                     entry.target.classList.add('reveal');
                 }
             });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.12 });
 
         document.querySelectorAll('.essay-item').forEach(item => {
             observer.observe(item);
@@ -1263,7 +1752,7 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
 
         const letterOverlay = document.getElementById('letter-modal-overlay');
         const modalText = document.getElementById('modal-fortune-text');
-        
+
         const fortunes = [
             "Pha một ly đồ uống mới và thưởng thức chậm rãi.",
             "Nghe một album nhạc từ đầu đến cuối.",
@@ -1324,7 +1813,7 @@ Yêu thương và thấu hiểu luôn bắt đầu từ sâu thẳm hệ thần 
                 const randomMsg = fortunes[Math.floor(Math.random() * fortunes.length)];
                 modalText.textContent = randomMsg;
                 modalText.style.opacity = '1';
-            }, 300);
+            }, 250);
         }
     </script>
 </body>
